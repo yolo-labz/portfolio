@@ -44,7 +44,10 @@ export function pageMeta({
 		alternates: {
 			canonical: url,
 			languages: Object.fromEntries(
-				Object.entries(LOCALE_ALTERNATES).map(([language, prefix]) => [language, `${prefix}${path}`]),
+				Object.entries(LOCALE_ALTERNATES).map(([language, prefix]) => [
+					language,
+					`${prefix}${path}`,
+				]),
 			),
 		},
 		openGraph: { title, description, type: "website", url, images: [image] },
