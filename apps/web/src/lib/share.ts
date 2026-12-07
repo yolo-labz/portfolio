@@ -41,7 +41,15 @@ export function pageMeta({
 	return {
 		title,
 		description,
-		alternates: { canonical: url, languages: LOCALE_ALTERNATES },
+		alternates: {
+			canonical: url,
+			languages: Object.fromEntries(
+				Object.entries(LOCALE_ALTERNATES).map(([language, prefix]) => [
+					language,
+					`${prefix}${path}`,
+				]),
+			),
+		},
 		openGraph: { title, description, type: "website", url, images: [image] },
 		twitter: {
 			card: "summary_large_image",

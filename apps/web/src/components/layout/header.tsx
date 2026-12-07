@@ -24,8 +24,16 @@ export function Header() {
 			>
 				<Link
 					href="/"
-					className="inline-flex min-h-11 items-center font-mono text-sm font-medium text-text hover:text-accent transition-colors"
+					className="inline-flex min-h-11 items-center gap-2 font-mono text-sm font-medium text-text hover:text-accent transition-colors"
 				>
+					<img
+						src="/brand/icon-32.png"
+						srcSet="/brand/icon-64.png 2x"
+						width={26}
+						height={26}
+						alt=""
+						decoding="async"
+					/>
 					{t("home")}
 				</Link>
 

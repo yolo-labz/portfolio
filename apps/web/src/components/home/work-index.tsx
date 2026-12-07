@@ -8,8 +8,7 @@ import { proofEvent } from "@/lib/analytics";
 // index of ten works fills the rest, and the gremlin render sits beside it as the
 // one doing the typing. Server component: no client JS on the LCP path.
 //
-// The art is the flat gremlin typing, one SVG (public/brand/gremlin-typing.svg), traced
-// from the v6 reference. Provenance: public/brand/README.md.
+// The shared typing mark has a fixed navy plate. Keep the width and height on the image.
 export function WorkIndex() {
 	const t = useTranslations("Index");
 	const hero = useTranslations("Hero");
@@ -29,15 +28,11 @@ export function WorkIndex() {
 					{hero("headingLead")} <span className="text-accent">{hero("headingSeams")}</span>
 				</h1>
 
-				{/* One element, two placements: beside the thesis on small screens, the
-				    full figure beside the index from lg up. The flat SVG scales with no
-				    raster variants; width and height reserve the box (804 wide is the
-				    viewBox ratio at the old display width). */}
 				<img
 					src="/brand/gremlin-typing.svg"
 					alt={t("renderAlt")}
 					width={804}
-					height={751}
+					height={770}
 					fetchPriority="high"
 					className="col-start-2 row-start-1 -mt-1 w-24 sm:w-32 lg:sticky lg:top-24 lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:mt-0 lg:w-full"
 				/>
