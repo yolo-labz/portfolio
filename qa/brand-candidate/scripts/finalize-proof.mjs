@@ -1,7 +1,15 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { containedFile, fail, LOCALES, PINS, PROJECTS, sha256 } from "./preflight.mjs";
+import {
+	containedFile,
+	fail,
+	heroRuntimeSha,
+	LOCALES,
+	PINS,
+	PROJECTS,
+	sha256,
+} from "./preflight.mjs";
 import { proofRoot, verifyRunContext } from "./runtime-context.mjs";
 
 function allTests(suites) {
@@ -23,6 +31,7 @@ function attachmentBytes(root, attachment) {
 // entry point additionally reruns production preflight against real source and build.
 export function verifyReport(report, root, preflightProof) {
 	if ((report.errors ?? []).length) fail("RUNTIME_ERRORS", "Playwright recorded top-level errors");
+	const heroSha256 = heroRuntimeSha(preflightProof.hero);
 	const tests = allTests(report.suites ?? []);
 	const expected = new Set(
 		PROJECTS.flatMap((project) => LOCALES.map((locale) => `${project.name}/${locale}`)),
@@ -72,11 +81,20 @@ export function verifyReport(report, root, preflightProof) {
 		if (
 			observation.schema !== "yl-brand-runtime-observation/v1" ||
 			observation.scope !== "technical_candidate_only" ||
-			observation.hero?.servedSha256 !== PINS.commonSvgSha256 ||
+			observation.hero?.servedSha256 !== heroSha256 ||
 			observation.founderApproved !== false ||
 			observation.releaseAuthorized !== false
 		) {
 			fail("INVALID_OBSERVATION", "Unexpected asset identity or acceptance scope");
+		}
+		if (preflightProof.hero?.derivation) {
+			if (
+				observation.hero.originalSha256 !== PINS.commonSvgSha256 ||
+				observation.hero.derivationProofSha256 !== preflightProof.hero.derivation.proof.sha256
+			)
+				fail("DERIVATION_PROOF_MISMATCH", "Runtime title derivation provenance differs");
+		} else if (observation.hero.derivationProofSha256 != null) {
+			fail("DERIVATION_PROOF_MISMATCH", "Original hero cannot claim a derivation proof");
 		}
 		if (preflightProof.icon) {
 			if (

@@ -9,16 +9,23 @@ import {
 	assertBytes,
 	boundFile,
 	containedFile,
+	heroRuntimeSha,
 	inspectSource,
 	inventoryTree,
 	LOCALES,
+	makeTitleDerivative,
 	PINS,
 	PROJECTS,
 	preflight,
 	sha256,
 	svgRatio,
+	TITLE_DERIVATION,
+	TITLE_PIXEL_CASES,
+	validateHeroIdentity,
 	validateManifest,
 	validatePublicPath,
+	verifyTitleDerivative,
+	verifyTitlePixelProof,
 } from "../scripts/preflight.mjs";
 import { createRunRecord } from "../scripts/prepare-run.mjs";
 
@@ -333,5 +340,231 @@ test("synthetic report helper: mapped icon requires its own runtime proof", () =
 	assert.throws(
 		() => verifyReport(fixture.report, fixture.folder, fixture.binding),
 		hasCode("ICON_PROOF_MISSING"),
+	);
+});
+
+// Real approved bytes test the exact metadata transformation. Synthetic pixel reports
+// below only test rejection rules and never establish browser or deployment acceptance.
+const approvedOriginal = readFileSync(path.join(root, "fixtures/approved-common-svg.bytes"));
+const titleDerived = makeTitleDerivative(approvedOriginal);
+function titleBinding() {
+	return {
+		schema: TITLE_DERIVATION.schema,
+		transform: TITLE_DERIVATION.transform,
+		originalSha256: PINS.commonSvgSha256,
+		servedSha256: TITLE_DERIVATION.servedSha256,
+		originalPath: TITLE_DERIVATION.originalPath,
+		title: TITLE_DERIVATION.title,
+		proofPath: "title-proof.json",
+		proofSha256: sha256("SYNTHETIC_PIXEL_PROOF_ONLY"),
+	};
+}
+function syntheticPixelProof() {
+	return {
+		schema: "yl-svg-title-pixel-proof/v1",
+		originalSha256: PINS.commonSvgSha256,
+		derivedSha256: TITLE_DERIVATION.servedSha256,
+		transform: TITLE_DERIVATION.transform,
+		title: TITLE_DERIVATION.title,
+		playwrightVersion: PINS.playwrightVersion,
+		containerDigest: TITLE_DERIVATION.containerDigest,
+		runtimeExecuted: true,
+		founderApproved: false,
+		releaseAuthorized: false,
+		ownerAccepted: false,
+		cases: TITLE_PIXEL_CASES.map(({ width, height }) => ({
+			width,
+			height,
+			rgbaBytes: width * height * 4,
+			differingBytes: 0,
+			originalRgbaSha256: sha256("SYNTHETIC_PIXEL_BUFFER_ONLY"),
+			derivedRgbaSha256: sha256("SYNTHETIC_PIXEL_BUFFER_ONLY"),
+		})),
+	};
+}
+function syntheticTitleHero() {
+	const binding = titleBinding();
+	return {
+		source: { sha256: TITLE_DERIVATION.servedSha256 },
+		built: { sha256: TITLE_DERIVATION.servedSha256 },
+		derivation: {
+			binding,
+			original: { sha256: PINS.commonSvgSha256 },
+			proof: { sha256: binding.proofSha256 },
+			pixels: syntheticPixelProof(),
+		},
+	};
+}
+test("title derivative: approved source and original pin remain exact", () => {
+	assert.equal(sha256(approvedOriginal), PINS.commonSvgSha256);
+	assert.equal(
+		PINS.commonSvgSha256,
+		"bb94717462fdf75a7bf7d172e42982439c5739a6f09eebae299bd4e43e39c330",
+	);
+	assert.equal(sha256(titleDerived), TITLE_DERIVATION.servedSha256);
+	assert.deepEqual(verifyTitleDerivative(approvedOriginal, titleDerived), {
+		originalSha256: PINS.commonSvgSha256,
+		servedSha256: TITLE_DERIVATION.servedSha256,
+	});
+});
+test("title derivative: stripping the sole insertion recovers original bytes", () => {
+	const insertion = Buffer.from(["<title>", TITLE_DERIVATION.title, "</title>"].join(""));
+	const end = approvedOriginal.indexOf(Buffer.from(">")) + 1;
+	assert.deepEqual(titleDerived.subarray(end, end + insertion.length), insertion);
+	assert.deepEqual(
+		Buffer.concat([titleDerived.subarray(0, end), titleDerived.subarray(end + insertion.length)]),
+		approvedOriginal,
+	);
+});
+test("title derivative: changed original drawing is rejected", () => {
+	const changed = Buffer.from(approvedOriginal);
+	changed[changed.length - 15] ^= 1;
+	assert.throws(() => makeTitleDerivative(changed), hasCode("IDENTITY_MISMATCH"));
+});
+test("title derivative: changed derived drawing is rejected", () => {
+	const changed = Buffer.from(titleDerived);
+	changed[changed.length - 15] ^= 1;
+	assert.throws(
+		() => verifyTitleDerivative(approvedOriginal, changed),
+		hasCode("DERIVATION_MISMATCH"),
+	);
+});
+test("title derivative: alternate or empty title is rejected", () => {
+	for (const title of ["", "Another mascot"]) {
+		const changed = Buffer.from(titleDerived.toString().replace(TITLE_DERIVATION.title, title));
+		assert.throws(
+			() => verifyTitleDerivative(approvedOriginal, changed),
+			hasCode("DERIVATION_MISMATCH"),
+		);
+	}
+});
+test("title derivative: unknown transform or pin cannot pass", () => {
+	for (const field of [
+		"schema",
+		"transform",
+		"originalSha256",
+		"servedSha256",
+		"originalPath",
+		"title",
+	]) {
+		const binding = titleBinding();
+		binding[field] = "CHANGED";
+		assert.throws(
+			() => validateHeroIdentity({ sha256: TITLE_DERIVATION.servedSha256, derivation: binding }),
+			hasCode("DERIVATION_MISMATCH"),
+		);
+	}
+});
+test("title derivative: missing proof or invented authority cannot pass", () => {
+	for (const change of [
+		(binding) => {
+			delete binding.proofSha256;
+		},
+		(binding) => {
+			binding.ownerAccepted = true;
+		},
+		(binding) => {
+			binding.proofSha256 = "";
+		},
+	]) {
+		const binding = titleBinding();
+		change(binding);
+		assert.throws(
+			() => validateHeroIdentity({ sha256: TITLE_DERIVATION.servedSha256, derivation: binding }),
+			hasCode("DERIVATION_MISMATCH"),
+		);
+	}
+});
+test("title derivative: explicit binding is required; arbitrary served bytes reject", () => {
+	assert.throws(
+		() => validateHeroIdentity({ sha256: TITLE_DERIVATION.servedSha256 }),
+		hasCode("PIN_MISMATCH"),
+	);
+	assert.throws(
+		() => validateHeroIdentity({ sha256: sha256("OTHER"), derivation: titleBinding() }),
+		hasCode("DERIVATION_MISMATCH"),
+	);
+	assert.equal(
+		validateHeroIdentity({ sha256: TITLE_DERIVATION.servedSha256, derivation: titleBinding() }),
+		TITLE_DERIVATION.servedSha256,
+	);
+});
+test("synthetic title proof: mismatched pixels, renderer, scope or dimensions reject", () => {
+	for (const change of [
+		(proof) => {
+			proof.cases[0].derivedRgbaSha256 = sha256("OTHER");
+		},
+		(proof) => {
+			proof.cases[0].differingBytes = 1;
+		},
+		(proof) => {
+			proof.cases[0].width = 1;
+		},
+		(proof) => {
+			proof.cases.pop();
+		},
+		(proof) => {
+			proof.playwrightVersion = "1.64.1";
+		},
+		(proof) => {
+			proof.runtimeExecuted = false;
+		},
+		(proof) => {
+			proof.ownerAccepted = true;
+		},
+		(proof) => {
+			proof.founderApproved = true;
+		},
+		(proof) => {
+			proof.releaseAuthorized = true;
+		},
+	]) {
+		const proof = syntheticPixelProof();
+		change(proof);
+		assert.throws(() => verifyTitlePixelProof(proof), hasCode("DERIVATION_PROOF_MISMATCH"));
+	}
+});
+test("synthetic title runtime binding: source, built bytes and proof must match", () => {
+	assert.equal(heroRuntimeSha(syntheticTitleHero()), TITLE_DERIVATION.servedSha256);
+	for (const change of [
+		(hero) => {
+			hero.source.sha256 = PINS.commonSvgSha256;
+		},
+		(hero) => {
+			hero.built.sha256 = PINS.commonSvgSha256;
+		},
+		(hero) => {
+			hero.derivation.proof.sha256 = sha256("OTHER");
+		},
+		(hero) => {
+			hero.derivation.original.sha256 = sha256("OTHER");
+		},
+	]) {
+		const hero = syntheticTitleHero();
+		change(hero);
+		assert.throws(() => heroRuntimeSha(hero), hasCode("DERIVATION_MISMATCH"));
+	}
+});
+test("synthetic title runtime report: new served identity needs bound original provenance", () => {
+	const fixture = syntheticReport("derived-runtime-identity");
+	fixture.binding.hero = syntheticTitleHero();
+	for (const item of fixture.tests) {
+		const file = item.results[0].attachments[0].path;
+		const observation = JSON.parse(readFileSync(file, "utf8"));
+		observation.hero = {
+			servedSha256: TITLE_DERIVATION.servedSha256,
+			originalSha256: PINS.commonSvgSha256,
+			derivationProofSha256: fixture.binding.hero.derivation.proof.sha256,
+		};
+		writeFileSync(file, JSON.stringify(observation));
+	}
+	assert.equal(verifyReport(fixture.report, fixture.folder, fixture.binding).count, 6);
+	const file = fixture.tests[0].results[0].attachments[0].path;
+	const observation = JSON.parse(readFileSync(file, "utf8"));
+	observation.hero.derivationProofSha256 = sha256("STALE");
+	writeFileSync(file, JSON.stringify(observation));
+	assert.throws(
+		() => verifyReport(fixture.report, fixture.folder, fixture.binding),
+		hasCode("DERIVATION_PROOF_MISMATCH"),
 	);
 });

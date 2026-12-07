@@ -96,7 +96,7 @@ main .list-disc > li {
    readers are unaffected; reduced motion removes it entirely. */
 @media (prefers-reduced-motion: no-preference) {
 	.work-row {
-		animation: work-row-in 520ms var(--ease-out-expo) both;
+		animation: work-row-in 520ms var(--ease-out-expo) backwards;
 		animation-delay: calc(var(--i, 0) * 45ms + 80ms);
 	}
 }

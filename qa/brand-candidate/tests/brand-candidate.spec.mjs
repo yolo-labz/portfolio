@@ -1,5 +1,5 @@
 import { writeFileSync } from "node:fs";
-import { LOCALES, loadPlaywright, PINS, sha256 } from "../scripts/preflight.mjs";
+import { heroRuntimeSha, LOCALES, loadPlaywright, PINS, sha256 } from "../scripts/preflight.mjs";
 import { readManifest, verifyRunContext } from "../scripts/runtime-context.mjs";
 
 const manifest = readManifest();
@@ -46,7 +46,7 @@ for (const locale of LOCALES) {
 		expect(response.status()).toBe(200);
 		expect(response.headers()["content-type"]).toContain("image/svg+xml");
 		const servedSha256 = sha256(await response.body());
-		expect(servedSha256).toBe(PINS.commonSvgSha256);
+		expect(servedSha256).toBe(heroRuntimeSha(context.proof.hero));
 
 		await hero.scrollIntoViewIfNeeded();
 		await expect
@@ -120,7 +120,14 @@ for (const locale of LOCALES) {
 					project: testInfo.project.name,
 					viewport,
 					url: page.url(),
-					hero: { ...image, box, servedSha256, alt: manifest.hero.alt[locale] },
+					hero: {
+						...image,
+						box,
+						servedSha256,
+						alt: manifest.hero.alt[locale],
+						originalSha256: PINS.commonSvgSha256,
+						derivationProofSha256: context.proof.hero.derivation?.proof.sha256 ?? null,
+					},
 					icon: iconProof,
 					iconStatus: iconProof ? "mapped_response_checked" : "not_mapped_not_tested",
 					screenshotSha256: sha256(screenshot),
