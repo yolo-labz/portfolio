@@ -26,10 +26,10 @@
 		}
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.8",
-		"@playwright/test": "1.65.1",
-		"@types/node": "26.6.6",
-		"turbo": "2.11.13",
+		"@biomejs/biome": "2.6.10",
+		"@playwright/test": "1.65.2",
+		"@types/node": "26.6.11",
+		"turbo": "2.11.14",
 		"typescript": "6.0.3"
 	}
 }
