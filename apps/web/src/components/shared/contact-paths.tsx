@@ -43,7 +43,7 @@ export function ContactPaths({ compact = false }: { compact?: boolean }) {
 	const mail = (subject: string, body: string) =>
 		`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${body}\nSource: ${source}\n`)}`;
 	return (
-		<div className={compact ? "mt-5" : "mt-6"} data-contact-paths={compact ? "hero" : "contact"}>
+		<div className={compact ? "mt-3" : "mt-6"} data-contact-paths={compact ? "hero" : "contact"}>
 			<div className="flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:gap-x-6">
 				<a
 					href={mail(t.roleSubject, t.roleBody)}
