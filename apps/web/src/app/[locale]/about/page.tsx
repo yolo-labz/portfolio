@@ -57,6 +57,90 @@ const claimEvidenceMap: ClaimEvidence[] = [
 	},
 ];
 
+// Preserve the original Spanish evidence order until its localized claims are reviewed.
+const spanishClaimEvidenceMap: ClaimEvidence[] = [
+	{
+		evidenceType: "public-repo",
+		url: "https://github.com/yolo-labz/claude-classroom-submit",
+		status: "backed",
+	},
+	{
+		evidenceType: "public-repo",
+		url: "https://github.com/yolo-labz/claude-mac-chrome",
+		status: "backed",
+	},
+	{
+		evidenceType: "public-repo",
+		url: "https://github.com/yolo-labz/linkedin-chrome-copilot",
+		status: "backed",
+	},
+	{
+		evidenceType: "public-repo",
+		url: "https://github.com/yolo-labz/wa",
+		status: "backed",
+	},
+	{
+		evidenceType: "public-repo",
+		url: "https://github.com/yolo-labz/kokoro-speakd",
+		status: "backed",
+	},
+	{
+		evidenceType: "public-repo",
+		url: "https://github.com/yolo-labz/fand",
+		status: "backed",
+	},
+	{
+		evidenceType: "anonymized-writeup",
+		url: "https://blog.home301server.com.br/tags/nixos/",
+		status: "unbacked-anonymized-pending",
+	},
+	{
+		evidenceType: "anonymized-writeup",
+		url: "https://blog.home301server.com.br/posts/2026-04-26-compliance-grade-rag-tier1-banking",
+		status: "unbacked-anonymized-pending",
+	},
+	{
+		evidenceType: "anonymized-writeup",
+		url: "https://blog.home301server.com.br/posts/2026-05-17-event-driven-retail-bff-broker-dispatcher",
+		status: "unbacked-anonymized-pending",
+	},
+	{
+		evidenceType: "anonymized-writeup",
+		url: "https://blog.home301server.com.br/posts/2026-05-31-aws-bedrock-lambda-legal-rag",
+		status: "unbacked-anonymized-pending",
+	},
+	{
+		evidenceType: "anonymized-writeup",
+		url: "https://blog.home301server.com.br/posts/2026-06-14-multilingual-edu-chatbot",
+		status: "unbacked-anonymized-pending",
+	},
+	{
+		evidenceType: "anonymized-writeup",
+		url: "https://blog.home301server.com.br/",
+		status: "unbacked-anonymized-pending",
+	},
+	{
+		evidenceType: "public-repo",
+		url: "https://github.com/yolo-labz/deps-train",
+		status: "backed",
+	},
+	{
+		evidenceType: "blog-post",
+		url: "https://blog.home301server.com.br/posts/2026-05-13-slsa-sigstore-solo-dev-supply-chain",
+		status: "backed",
+	},
+	{
+		evidenceType: "blog-post",
+		url: "https://blog.home301server.com.br/posts/2026-07-11-git-rulesets-hooks-defense-in-depth",
+		status: "backed",
+	},
+	{
+		evidenceType: "blog-post",
+		url: "https://blog.home301server.com.br/posts/2026-05-14-nixos-fleet-multi-agent-worktree-guards",
+		status: "backed",
+	},
+];
+
 function statusPill(status: ClaimStatus, labels: { backed: string; pending: string }) {
 	if (status === "backed") {
 		return (
@@ -75,7 +159,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 	setRequestLocale(locale);
 	const t = await getTranslations("About");
 
-	// Localized claim labels, indexed parallel to `claimEvidenceMap`.
+	const localizedClaimEvidenceMap = locale === "es" ? spanishClaimEvidenceMap : claimEvidenceMap;
+
+	// Localized claim labels follow the selected evidence map in the same order.
 	const claims = t.raw("claims") as string[];
 	const statusLabels = { backed: t("statusBacked"), pending: t("statusPending") };
 
@@ -126,7 +212,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 									</tr>
 								</thead>
 								<tbody>
-									{claimEvidenceMap.map((row, i) => (
+									{localizedClaimEvidenceMap.map((row, i) => (
 										<tr
 											key={row.url + claims[i]}
 											className="border-b border-border align-top last:border-b-0"
