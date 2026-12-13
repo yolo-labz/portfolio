@@ -1,0 +1,23 @@
+{
+	"schema_version": 1,
+	"authorization": "Owner approved exact r2 copy and public company relationships, then instructed apply, publish, and verify.",
+	"approved_package_sha256": "f7b28f0d1ccaa8fc2cb3307227db22574c8b733e8e868a22c0ac10627f03414a",
+	"approved_copy_patch_sha256": "0fb0176fa2a88720a1d5d694dca093063d916c4dd715887bc612cdcce1fb330a",
+	"scope": "Only named-pattern findings in these exact reviewed file bytes. All other patterns and files remain scanned.",
+	"name_patterns": {
+		"\\bGauge\\b": "r2; stealth-allow",
+		"\\bSciensa\\b": "r2; stealth-allow",
+		"\\bPearson\\b": "r2; stealth-allow",
+		"ASA[ -]?(Bank|Investments)": "r2; stealth-allow",
+		"Stefanini[ -]?Gauge": "r2; stealth-allow",
+		"\\bStefanini\\b": "r2; stealth-allow",
+		"\\bUltracon\\b": "r2; stealth-allow",
+		"\\bGlobalHitss\\b": "r2; stealth-allow"
+	},
+	"files": {
+		"apps/web/messages/en.json": "f1b4afcbc9542ab02c109852651a9a023193f7f0de961b077b5bc54eca620322",
+		"apps/web/messages/pt.json": "3b0b4e3a2585e36dc03d5d97a72a88306859db968a3e75b80f491db15572d7a5",
+		"apps/web/src/data/projects.ts": "2ad0cd041fd4dbd824a764c5830780ce3111d89d9a0aa3db4bc9d0b40352a7bc",
+		"apps/web/src/app/[locale]/about/page.tsx": "6670f9e3e934ba8b1dca7d8b3aa0acb4dde5e2a7f16652be0f3b5d3ca45abeda"
+	}
+}
