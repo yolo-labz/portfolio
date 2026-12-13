@@ -1,0 +1,314 @@
+{
+	"version": "acquisition-r1",
+	"state": "REVIEW_ONLY_NOT_PUBLISHED",
+	"cases": {
+		"compliance-tax-agent": {
+			"en": {
+				"mode": "replace",
+				"title": "ASA Investments: checkable document extraction through Sciensa",
+				"sections": [
+					{
+						"label": "Business summary",
+						"text": "A tax-review workflow needs fields that a reviewer can trace back to the document and changes that the engineering team can compare with a known baseline."
+					},
+					{
+						"label": "My role",
+						"text": "I provided backend services for ASA Investments through Sciensa, contributing to an IRPF tax-review agent within the responsible team. My scope included extraction by document section, schema validation, source-page and passage references, and regression work."
+					},
+					{
+						"label": "Implementation",
+						"text": "I worked on validation of tool calls and structured outputs, citation checks, source-span revalidation and deterministic rules for flagging anomalies before human review. Extraction fixes were compared with a main-branch reference, with results recorded for team review. The core work used Python, FastAPI and document-processing services."
+					},
+					{
+						"label": "Decision and tradeoff",
+						"text": "Checkable references make a field easier to investigate, but they introduce a reference-management obligation: a citation must still point to the right text after normalization or extraction changes. A schema check and a source check answer different questions. Keeping those states separate supports a more explicit review process."
+					},
+					{
+						"label": "Delivered result",
+						"text": "My contribution supported structured extraction, source inspection and comparison of changes within the team's workflow. The case describes delivered behavior without attaching an independently measured accuracy increase or a zero-error claim."
+					},
+					{
+						"label": "Proof",
+						"text": "The approved career record establishes the consultancy/client relationship and personal scope. The companion article uses a clearly labeled synthetic example to show source validation; it does not disclose client documents or private repository contents. There is no public client-code link or endorsement."
+					},
+					{
+						"label": "Next action",
+						"text": "Discuss a document-AI diagnostic with PH BALBINO TECNOLOGIA. Bring representative document types, required fields and the review decision that currently needs manual repair."
+					}
+				],
+				"proofUrls": [],
+				"articlePath": "/posts/2026-04-26-compliance-grade-rag-tier1-banking/",
+				"serviceAnchor": "#document-ai"
+			},
+			"pt": {
+				"mode": "replace",
+				"title": "ASA Investments: extração documental conferível pela Sciensa",
+				"sections": [
+					{
+						"label": "Resumo de negócio",
+						"text": "Um fluxo de revisão de declarações precisa de campos cuja origem possa ser conferida e de alterações que o time consiga comparar com uma referência conhecida."
+					},
+					{
+						"label": "Minha atuação",
+						"text": "Prestei serviços de backend para a ASA Investments pela Sciensa, contribuindo para um agente de revisão de IRPF dentro do time responsável. Meu escopo incluiu extração por seção, validação de esquema, referências à página e ao trecho de origem e regressões."
+					},
+					{
+						"label": "Implementação",
+						"text": "Trabalhei na validação de chamadas e saídas estruturadas, conferência de citações, revalidação de trechos e regras determinísticas para sinalizar anomalias antes da revisão humana. Correções de extração eram comparadas com uma referência da branch principal, com resultados registrados para revisão do time. O trabalho principal usou Python, FastAPI e serviços de processamento documental."
+					},
+					{
+						"label": "Decisão e contrapartida",
+						"text": "Referências conferíveis facilitam a investigação de um campo, mas exigem manutenção: a citação precisa continuar apontando para o texto correto depois de mudanças na normalização ou extração. Validar o esquema e conferir a fonte respondem perguntas diferentes. Manter esses estados separados ajuda a tornar a revisão explícita."
+					},
+					{
+						"label": "Resultado entregue",
+						"text": "Minha contribuição apoiou extração estruturada, inspeção das fontes e comparação das alterações no fluxo do time. O caso descreve o comportamento entregue sem atribuir um ganho de precisão medido de forma independente ou ausência de erros."
+					},
+					{
+						"label": "Evidência",
+						"text": "O registro profissional aprovado estabelece a relação entre consultoria e cliente e meu escopo. O artigo associado usa um exemplo sintético identificado para demonstrar a validação de referências, sem divulgar documentos ou repositórios privados do cliente. Não há link público de código do cliente nem endosso."
+					},
+					{
+						"label": "Próximo passo",
+						"text": "Converse sobre um diagnóstico de IA documental com a PH BALBINO TECNOLOGIA. Traga tipos de documento representativos, os campos necessários e a decisão de revisão que hoje exige correção manual."
+					}
+				],
+				"proofUrls": [],
+				"articlePath": "/pt/posts/2026-04-26-compliance-grade-rag-tier1-banking/",
+				"serviceAnchor": "#document-ai"
+			}
+		},
+		"event-driven-retail": {
+			"en": {
+				"mode": "replace",
+				"title": "Reserva/AR&CO: payment, push and marketplace integrations through Globalsys",
+				"sections": [
+					{
+						"label": "Business summary",
+						"text": "Retail integrations must connect provider responses, asynchronous events and business state across different contracts. A failed response does not always mean that the provider performed no action."
+					},
+					{
+						"label": "My role",
+						"text": "Through Globalsys, I contributed backend integrations for Reserva/AR&CO. I worked within the existing architecture and team, focusing on payments, push notifications and marketplace connections."
+					},
+					{
+						"label": "Implementation",
+						"text": "The work used Go and TypeScript/NestJS, APIs and event-driven processing in components organized as BFF, Broker and Dispatcher. My contribution covered service contracts, provider integrations and messaging. Outbox processing and idempotency were mechanisms used for asynchronous delivery and reprocessing."
+					},
+					{
+						"label": "Decision and tradeoff",
+						"text": "Preserve the existing architecture while implementing the required integration contracts. Retrying a business operation requires tracking its identity and respecting the provider's behavior. Outbox and idempotency address specific boundaries and introduce state and recovery work; they do not establish a universal delivery guarantee."
+					},
+					{
+						"label": "Delivered result",
+						"text": "Payment, push and marketplace integrations were implemented in the existing codebase. My contribution connected providers and asynchronous workflows while preserving the architecture's organization. This case does not claim ownership of the platform's original design or a measured throughput improvement."
+					},
+					{
+						"label": "Proof",
+						"text": "The approved professional record supports the contribution and relationship. The companion article includes a synthetic retry example and references to public provider contracts. It does not publish private code or assert that those illustrative providers were used in this assignment."
+					},
+					{
+						"label": "Next action",
+						"text": "Discuss one backend integration with PH BALBINO TECNOLOGIA. Identify the affected operation, participating provider and the success or recovery behavior your team needs to verify."
+					}
+				],
+				"proofUrls": [],
+				"articlePath": "/posts/2026-05-17-event-driven-retail-bff-broker-dispatcher/",
+				"serviceAnchor": "#backend-integrations"
+			},
+			"pt": {
+				"mode": "replace",
+				"title": "Reserva/AR&CO: pagamentos, push e marketplace pela Globalsys",
+				"sections": [
+					{
+						"label": "Resumo de negócio",
+						"text": "Integrações de varejo precisam ligar respostas de provedores, eventos assíncronos e estado de negócio por contratos distintos. A ausência de uma resposta nem sempre significa que o provedor deixou de executar a operação."
+					},
+					{
+						"label": "Minha atuação",
+						"text": "Pela Globalsys, contribuí para integrações de backend da Reserva/AR&CO. Trabalhei dentro da arquitetura e do time existentes, com foco em pagamentos, notificações push e conexões com marketplaces."
+					},
+					{
+						"label": "Implementação",
+						"text": "O trabalho usou Go, TypeScript/NestJS, APIs e processamento orientado a eventos em componentes organizados em BFF, Broker e Dispatcher. Minha contribuição envolveu contratos de serviços, integrações de provedores e mensageria. Outbox e idempotência participavam da entrega assíncrona e dos reprocessamentos."
+					},
+					{
+						"label": "Decisão e contrapartida",
+						"text": "Preservar a arquitetura existente ao implementar os contratos necessários. Repetir uma operação exige manter sua identidade e respeitar o comportamento do provedor. Outbox e idempotência tratam fronteiras específicas e exigem estado e recuperação; não estabelecem uma garantia universal de entrega."
+					},
+					{
+						"label": "Resultado entregue",
+						"text": "As integrações de pagamento, push e marketplace foram implementadas na base existente. Minha contribuição conectou provedores e fluxos assíncronos, preservando a organização da arquitetura. O caso não atribui a mim a autoria original da plataforma nem um ganho medido de vazão."
+					},
+					{
+						"label": "Evidência",
+						"text": "O registro profissional aprovado sustenta a contribuição e a relação entre empresas. O artigo associado inclui um exemplo sintético de repetição e referências a contratos públicos de provedores. Não publica código privado nem afirma que os provedores ilustrativos participaram dessa alocação."
+					},
+					{
+						"label": "Próximo passo",
+						"text": "Converse sobre uma integração de backend com a PH BALBINO TECNOLOGIA. Identifique a operação afetada, o provedor e o comportamento de sucesso ou recuperação que o time precisa verificar."
+					}
+				],
+				"proofUrls": [],
+				"articlePath": "/pt/posts/2026-05-17-event-driven-retail-bff-broker-dispatcher/",
+				"serviceAnchor": "#backend-integrations"
+			}
+		},
+		"quality-gates-selftest": {
+			"en": {
+				"mode": "replace",
+				"title": "quality-gates: a failure option made effective and tested",
+				"sections": [
+					{
+						"label": "Business summary",
+						"text": "A CI gate can become a misleading release signal when its configuration does not produce the documented decision. The alignment gate had an ineffective debug-failure switch and no suite covering its behavior."
+					},
+					{
+						"label": "My role",
+						"text": "I contributed the merged fix and the alignment discrimination suite in quality-gates PR 7. This is public repository work, separate from client assignments."
+					},
+					{
+						"label": "Implementation",
+						"text": "The patch changed the debug rule's enabled severity, preserved the default report-only behavior, exposed the option through the GitHub Action and added tests to the self-test workflow. The suite checks both findings and nearby accepted cases, including named rules, file selection and path-versus-diff input modes."
+					},
+					{
+						"label": "Decision and tradeoff",
+						"text": "Test the decision boundary instead of checking only that the command ran. This requires more carefully chosen fixtures, but makes the behavior inspectable. Report-only mode must keep the finding visible while changing whether it blocks."
+					},
+					{
+						"label": "Verified result",
+						"text": "PR 7 is merged. Its public record reports twenty-seven alignment checks passing. A fresh local execution of the gate and suite at merged commit `ea9275ddd10518dfccc3607186f2055d1947ac7d` on 13 December 2026 returned twenty-seven passes and zero failures. That is verification of the pinned suite, not a measurement of downstream incident reduction."
+					},
+					{
+						"label": "Proof",
+						"text": "https://github.com/yolo-labz/quality-gates/pull/7 and the test file at the merged revision. The change, tests and integration into `selftest.yml` are inspectable."
+					},
+					{
+						"label": "Next action",
+						"text": "Discuss a focused delivery-reliability diagnostic with PH BALBINO TECNOLOGIA. Bring the check's expected decision and a real input that currently produces a misleading result."
+					}
+				],
+				"proofUrls": ["https://github.com/yolo-labz/quality-gates/pull/7"],
+				"articlePath": "/posts/2026-12-13-quality-gates-test-the-failure-switch/",
+				"serviceAnchor": "#delivery-reliability"
+			},
+			"pt": {
+				"mode": "replace",
+				"title": "quality-gates: uma opção de reprovação corrigida e testada",
+				"sections": [
+					{
+						"label": "Resumo de negócio",
+						"text": "Um gate de CI pode induzir uma decisão errada de release quando sua configuração não produz o resultado documentado. O gate de alinhamento tinha uma opção ineficaz para reprovar artefatos de depuração e não tinha uma suíte que cobrisse seu comportamento."
+					},
+					{
+						"label": "Minha atuação",
+						"text": "Contribuí com a correção integrada e a suíte de discriminação no PR 7 do quality-gates. É trabalho em repositório público, separado das alocações de clientes."
+					},
+					{
+						"label": "Implementação",
+						"text": "A mudança corrigiu a severidade da regra habilitada, preservou o padrão de apenas reportar, expôs a opção na GitHub Action e incluiu testes no workflow de autotestes. A suíte verifica ocorrências e casos próximos que devem passar, incluindo nomes de regras, seleção de arquivos e modos de entrada por caminho ou diff."
+					},
+					{
+						"label": "Decisão e contrapartida",
+						"text": "Testar a fronteira da decisão, além de verificar se o comando executou. Isso exige mais exemplos escolhidos com cuidado, mas torna o comportamento inspecionável. O modo que apenas reporta precisa manter a ocorrência visível enquanto muda seu efeito sobre o bloqueio."
+					},
+					{
+						"label": "Resultado verificado",
+						"text": "O PR 7 foi integrado. Seu registro público informa vinte e sete verificações de alinhamento aprovadas. Uma nova execução local do gate e da suíte na revisão `ea9275ddd10518dfccc3607186f2055d1947ac7d`, em 13 de dezembro de 2026, retornou vinte e sete aprovações e nenhuma falha. Isso verifica a suíte nessa revisão, sem medir redução de incidentes em sistemas consumidores."
+					},
+					{
+						"label": "Evidência",
+						"text": "https://github.com/yolo-labz/quality-gates/pull/7 e o arquivo de testes na revisão integrada. Código, testes e inclusão no `selftest.yml` estão disponíveis para inspeção."
+					},
+					{
+						"label": "Próximo passo",
+						"text": "Converse sobre um diagnóstico de confiabilidade de entrega com a PH BALBINO TECNOLOGIA. Traga a decisão esperada da checagem e uma entrada real que hoje produz um resultado enganoso."
+					}
+				],
+				"proofUrls": ["https://github.com/yolo-labz/quality-gates/pull/7"],
+				"articlePath": "/pt/posts/2026-12-13-quality-gates-test-the-failure-switch/",
+				"serviceAnchor": "#delivery-reliability"
+			}
+		},
+		"throttle-gateway-incident": {
+			"en": {
+				"mode": "append",
+				"title": "A watchdog that distinguishes missing data from healthy operation",
+				"sections": [
+					{
+						"label": "Business summary",
+						"text": "A proxy's current concurrency value cannot explain whether a lane is idle, constrained or failing to serve its callers. Monitoring also needs to reveal when it cannot observe the system at all."
+					},
+					{
+						"label": "My contribution",
+						"text": "The public proxy commit includes per-bearer watchdog logic, live metrics and journal-replay inputs, source documentation and tests. This is work on my agent-tooling environment; it is not a client throughput claim."
+					},
+					{
+						"label": "Implementation",
+						"text": "The watchdog evaluates sustained floor conditions, pushback and queue-timeout signals. Its polling path represents an unreachable endpoint explicitly. Tests distinguish complete scrape failure, partial failure and healthy scrapes, and cover replay behavior with incident-shaped and healthy inputs."
+					},
+					{
+						"label": "Decision and tradeoff",
+						"text": "Keep the evaluation logic shared between live metrics and replay, and preserve missing-data states as observable outcomes. Replay helps inspect rule behavior, but event-time reconstruction and periodic polling have different timing resolution. An alert's apparent lead time in replay is not automatically the lead time of a deployed monitor."
+					},
+					{
+						"label": "Demonstrated result",
+						"text": "The published implementation and test cases show how the watchdog represents the failure and healthy cases. This review inspected that code; it did not establish that a notification sink or recurring watchdog is currently installed, nor rerun the full proxy suite. Operational activation requires a separate receipt."
+					},
+					{
+						"label": "Proof",
+						"text": "https://github.com/yolo-labz/anthropic-throttle-proxy/commit/f64a47136675dd79440c7d1b5378672eeccd0791, particularly `src/anthropic_throttle_proxy/free_gate_watchdog.py` and `tests/test_free_gate_watchdog.py`."
+					},
+					{
+						"label": "Next action",
+						"text": "Discuss a focused reliability repair with PH BALBINO TECNOLOGIA. Bring the alert or missing signal, the underlying metrics and the healthy case it must distinguish."
+					}
+				],
+				"proofUrls": [
+					"https://github.com/yolo-labz/anthropic-throttle-proxy/commit/f64a47136675dd79440c7d1b5378672eeccd0791"
+				],
+				"articlePath": null,
+				"serviceAnchor": "#delivery-reliability"
+			},
+			"pt": {
+				"mode": "append",
+				"title": "Um watchdog que distingue falta de dados de operação saudável",
+				"sections": [
+					{
+						"label": "Resumo de negócio",
+						"text": "O valor atual de concorrência de um proxy não explica, sozinho, se um fluxo está ocioso, restrito ou falhando para quem o utiliza. O monitoramento também precisa mostrar quando não consegue observar o sistema."
+					},
+					{
+						"label": "Minha contribuição",
+						"text": "O commit público do proxy inclui a lógica de watchdog por bearer, entradas de métricas e reprodução de logs, documentação e testes. É trabalho no meu ambiente de ferramentas de agentes, sem alegação de vazão entregue a um cliente."
+					},
+					{
+						"label": "Implementação",
+						"text": "O watchdog avalia permanência no limite inferior, sinais de rejeição e timeouts de fila. O caminho de coleta representa explicitamente um endpoint inacessível. Os testes distinguem falha completa, falha parcial e coletas saudáveis e verificam a reprodução de entradas semelhantes ao incidente e de entradas saudáveis."
+					},
+					{
+						"label": "Decisão e contrapartida",
+						"text": "Compartilhar a lógica de avaliação entre métricas e reprodução, preservando a falta de dados como resultado observável. A reprodução permite inspecionar as regras, mas eventos reconstruídos e coletas periódicas têm resoluções temporais diferentes. A antecedência observada em uma reprodução não se torna automaticamente a antecedência de um monitor implantado."
+					},
+					{
+						"label": "Resultado demonstrado",
+						"text": "A implementação publicada e seus testes mostram como o watchdog representa os casos de falha e os casos saudáveis. Esta revisão inspecionou o código; não estabeleceu que um destino de notificações ou rotina recorrente esteja instalado agora e não repetiu a suíte completa do proxy. A ativação operacional precisa de evidência própria."
+					},
+					{
+						"label": "Evidência",
+						"text": "https://github.com/yolo-labz/anthropic-throttle-proxy/commit/f64a47136675dd79440c7d1b5378672eeccd0791, especialmente `src/anthropic_throttle_proxy/free_gate_watchdog.py` e `tests/test_free_gate_watchdog.py`."
+					},
+					{
+						"label": "Próximo passo",
+						"text": "Converse sobre uma correção focada de confiabilidade com a PH BALBINO TECNOLOGIA. Traga o alerta ou sinal ausente, suas métricas e o comportamento saudável que ele precisa distinguir."
+					}
+				],
+				"proofUrls": [
+					"https://github.com/yolo-labz/anthropic-throttle-proxy/commit/f64a47136675dd79440c7d1b5378672eeccd0791"
+				],
+				"articlePath": null,
+				"serviceAnchor": "#delivery-reliability"
+			}
+		}
+	}
+}

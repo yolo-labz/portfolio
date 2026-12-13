@@ -1,0 +1,105 @@
+{
+	"version": "acquisition-r1",
+	"status": "EXACT_NEW_COPY_REVIEW_ONLY",
+	"company": "PH BALBINO TECNOLOGIA",
+	"en": {
+		"title": "Backend and applied AI work with a defined first delivery",
+		"intro": "Through PH BALBINO TECNOLOGIA, my software company, I help engineering teams connect systems, make document outputs checkable, and repair unreliable delivery workflows. We start with a specific problem and agree the evidence that will show the work is complete.",
+		"offers": [
+			{
+				"id": "backend-integrations",
+				"title": "Backend integrations: diagnose one workflow, repair the failure",
+				"buyer": "For engineering managers and technical founders connecting payments, marketplaces, notifications or internal services.",
+				"problem": "Start here when a provider migration is blocked, duplicate processing is difficult to explain, or a failed integration leaves the business state uncertain.",
+				"deliverables": "You receive a map of the relevant contracts and state transitions, a reproducible example of the observed failure, a prioritized repair plan, and a written implementation estimate.",
+				"process": "We begin by agreeing the affected operation and collecting its current evidence. Next, I reproduce the failure or establish the missing behavior and review the findings with your technical owner.",
+				"acceptance": "Acceptance means the agreed cases run against the delivered revision, expected business states are visible, and your team has the change, test evidence and runbook.",
+				"pricing": "Pricing starts with a fixed scope for the diagnostic. Implementation is quoted from the confirmed dependencies and acceptance cases, with milestones for larger work.",
+				"evidence": "Reserva/AR&CO through Globalsys: payment, push and marketplace integrations in an existing Go/TypeScript architecture.",
+				"evidenceUrl": "/en/projects/event-driven-retail",
+				"cta": "Discuss a project with my company",
+				"ctaUrl": "/en#contact"
+			},
+			{
+				"id": "document-ai",
+				"title": "Document AI: make extraction and retrieval reviewable",
+				"buyer": "For product and engineering teams whose staff check document fields, investigate unsupported answers or repair AI outputs before another system can use them.",
+				"problem": "Start here when the demo works on a few examples but the team cannot reliably explain changed results or compare a new extractor with the current one.",
+				"deliverables": "You receive a representative evaluation set agreed with your reviewers, an inventory of the required fields or answer behavior, a baseline, an error analysis and a scoped implementation plan.",
+				"process": "We start with representative inputs and a person who can judge the intended result. Next, we agree the schema, permitted data use, failure states and evaluation procedure.",
+				"acceptance": "Acceptance is based on the agreed field and reference checks, the recorded baseline comparison and review of the selected cases. Target thresholds are set from the task and baseline before implementation.",
+				"pricing": "Pricing starts with a fixed diagnostic scope around the agreed document family or workflow. Implementation is estimated after the baseline and dependencies are understood.",
+				"evidence": "ASA Investments through Sciensa: extraction, validation and regression contributions. Pearson through Stefanini/Gauge: backend and data work for a Portuguese/English education RAG.",
+				"evidenceUrl": "/en/projects/compliance-tax-agent",
+				"secondaryEvidenceUrl": "/en/projects/multilingual-rag",
+				"cta": "Discuss a project with my company",
+				"ctaUrl": "/en#contact"
+			},
+			{
+				"id": "delivery-reliability",
+				"title": "Delivery reliability: turn one recurring failure into a tested change",
+				"buyer": "For engineering teams maintaining backend services, CI pipelines or agent tooling.",
+				"problem": "Start here when a required check gives misleading results, an alert cannot distinguish an outage from missing data, or the same failure keeps returning without a reproducible explanation.",
+				"deliverables": "You receive a reproducer or captured evidence, a concise cause analysis, a proposed change, and acceptance cases that include both the failure and the nearby healthy behavior.",
+				"process": "We agree the failure and its business impact, reproduce it in an appropriate environment, and define the result that should change. Then I implement the scoped correction, run the relevant acceptance cases and verify its integration with your existing release process.",
+				"acceptance": "Acceptance means the known failure is covered, nearby healthy cases remain accepted, the required workflow runs the tested revision, and the operational readback matches the agreed behavior.",
+				"pricing": "Pricing begins with a fixed diagnostic around one failure. The repair is quoted against the demonstrated cause and acceptance cases.",
+				"evidence": "quality-gates PR 7: an ineffective failure option repaired and tested. Public proxy watchdog: alert and healthy-control tests.",
+				"evidenceUrl": "https://github.com/yolo-labz/quality-gates/pull/7",
+				"secondaryEvidenceUrl": "https://github.com/yolo-labz/anthropic-throttle-proxy/commit/f64a47136675dd79440c7d1b5378672eeccd0791",
+				"cta": "Discuss a project with my company",
+				"ctaUrl": "/en#contact"
+			}
+		]
+	},
+	"pt": {
+		"title": "Backend e IA aplicada com uma primeira entrega definida",
+		"intro": "Pela PH BALBINO TECNOLOGIA, minha empresa de software, ajudo times de engenharia a conectar sistemas, tornar saídas documentais conferíveis e corrigir fluxos de entrega pouco confiáveis. Começamos por um problema específico e combinamos a evidência que demonstrará a conclusão do trabalho.",
+		"offers": [
+			{
+				"id": "backend-integrations",
+				"title": "Integrações de backend: diagnosticar um fluxo e corrigir a falha",
+				"buyer": "Para gestores de engenharia e fundadores técnicos que conectam pagamentos, marketplaces, notificações ou serviços internos.",
+				"problem": "Comece por aqui quando uma migração de provedor estiver bloqueada, quando for difícil explicar duplicidades ou quando uma integração deixar o estado do negócio incerto.",
+				"deliverables": "Você recebe um mapa dos contratos e transições de estado relevantes, uma reprodução da falha observada, um plano priorizado de correção e uma estimativa escrita de implementação.",
+				"process": "Primeiro, definimos a operação afetada e reunimos a evidência atual. Depois, reproduzo a falha ou estabeleço o comportamento ausente e reviso os resultados com o responsável técnico.",
+				"acceptance": "O aceite exige a execução dos casos combinados na revisão entregue, visibilidade dos estados esperados e entrega da mudança, das verificações e do roteiro operacional.",
+				"pricing": "O preço começa por um diagnóstico de escopo fechado. A implementação é orçada a partir das dependências confirmadas e dos casos de aceite, com etapas para trabalhos maiores.",
+				"evidence": "Reserva/AR&CO pela Globalsys: pagamentos, push e marketplace em uma arquitetura existente com Go e TypeScript.",
+				"evidenceUrl": "/pt/projects/event-driven-retail",
+				"cta": "Conversar sobre um projeto com minha empresa",
+				"ctaUrl": "/pt#contact"
+			},
+			{
+				"id": "document-ai",
+				"title": "IA documental: tornar extração e recuperação conferíveis",
+				"buyer": "Para times de produto e engenharia que precisam conferir campos de documentos, investigar respostas sem sustentação ou corrigir saídas de IA antes de enviá-las a outro sistema.",
+				"problem": "Comece por aqui quando a demonstração funcionar em alguns exemplos, mas o time não conseguir explicar mudanças nos resultados ou comparar um novo extrator com o atual.",
+				"deliverables": "Você recebe um conjunto representativo de avaliação combinado com seus revisores, um inventário dos campos ou respostas necessários, uma referência inicial, uma análise de erros e um plano de implementação.",
+				"process": "Começamos com entradas representativas e alguém que saiba julgar o resultado desejado. Em seguida, combinamos o esquema, o uso permitido dos dados, os estados de falha e o procedimento de avaliação.",
+				"acceptance": "O aceite usa as verificações combinadas para campos e referências, a comparação registrada e a revisão dos casos selecionados. Os alvos são definidos a partir da tarefa e da referência antes da implementação.",
+				"pricing": "O preço começa por um diagnóstico de escopo fechado para a família de documentos ou fluxo combinado. A implementação é estimada depois de entender a referência e as dependências.",
+				"evidence": "ASA Investments pela Sciensa: extração, validação e regressões. Pearson pela Stefanini/Gauge: backend e dados para um RAG educacional em português e inglês.",
+				"evidenceUrl": "/pt/projects/compliance-tax-agent",
+				"secondaryEvidenceUrl": "/pt/projects/multilingual-rag",
+				"cta": "Conversar sobre um projeto com minha empresa",
+				"ctaUrl": "/pt#contact"
+			},
+			{
+				"id": "delivery-reliability",
+				"title": "Confiabilidade de entrega: transformar uma falha recorrente em uma correção testada",
+				"buyer": "Para times que mantêm serviços de backend, pipelines de CI ou ferramentas de agentes.",
+				"problem": "Comece por aqui quando uma checagem obrigatória induzir ao erro, um alerta não distinguir indisponibilidade de falta de dados ou uma falha continuar voltando sem uma explicação reproduzível.",
+				"deliverables": "Você recebe uma reprodução ou evidência capturada, uma análise objetiva da causa, uma mudança proposta e casos de aceite que incluem a falha e o comportamento saudável próximo.",
+				"process": "Combinamos a falha e seu impacto, reproduzimos o caso em um ambiente adequado e definimos o resultado que precisa mudar. Implemento a correção delimitada, executo os casos relevantes e verifico sua integração ao processo de release existente.",
+				"acceptance": "O aceite exige cobertura da falha conhecida, aceitação dos casos saudáveis próximos, execução da revisão testada pelo workflow obrigatório e confirmação operacional do comportamento combinado.",
+				"pricing": "O preço começa por um diagnóstico fechado em uma falha. A correção é orçada contra a causa demonstrada e os casos de aceite.",
+				"evidence": "quality-gates PR 7: uma opção ineficaz de reprovação corrigida e testada. Watchdog público do proxy: testes de alertas e de controles saudáveis.",
+				"evidenceUrl": "https://github.com/yolo-labz/quality-gates/pull/7",
+				"secondaryEvidenceUrl": "https://github.com/yolo-labz/anthropic-throttle-proxy/commit/f64a47136675dd79440c7d1b5378672eeccd0791",
+				"cta": "Conversar sobre um projeto com minha empresa",
+				"ctaUrl": "/pt#contact"
+			}
+		]
+	}
+}

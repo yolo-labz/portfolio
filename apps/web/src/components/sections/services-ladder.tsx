@@ -1,4 +1,5 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { CommercialServices } from "@/components/sections/commercial-services";
 import { ArrowRight } from "@/components/shared/icons";
 import { contactEvent } from "@/lib/analytics";
 import { CONTACT_EMAIL } from "@/lib/constants";
@@ -20,6 +21,8 @@ interface Rung {
 
 export function ServicesLadder() {
 	const t = useTranslations("Services");
+	const locale = useLocale();
+	if (locale === "en" || locale === "pt") return <CommercialServices locale={locale} />;
 	const rungs = t.raw("rungs") as Rung[];
 
 	return (
