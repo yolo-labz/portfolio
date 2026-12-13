@@ -34,6 +34,9 @@ for (const [locale, category] of [
 				expect(target.pathname).toBe("pedrobalbino@proton.me");
 				expect(target.searchParams.get("subject")?.startsWith(`[${kind}]`)).toBe(true);
 				expect(target.searchParams.get("body")).toContain("\n");
+				expect(target.searchParams.get("body")).toContain(
+					`Source: ${new URL(page.url()).origin}/${locale}`,
+				);
 				expect(target.searchParams.get("body")).not.toContain("\\n");
 			}
 		}

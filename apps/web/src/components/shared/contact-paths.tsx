@@ -1,6 +1,9 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { useLocale } from "next-intl";
 import { contactEvent } from "@/lib/analytics";
-import { CONTACT_EMAIL } from "@/lib/constants";
+import { CONTACT_EMAIL, SITE_URL } from "@/lib/constants";
 
 const copy = {
 	en: {
@@ -33,10 +36,12 @@ const copy = {
 
 export function ContactPaths({ compact = false }: { compact?: boolean }) {
 	const locale = useLocale();
+	const pathname = usePathname();
 	if (locale !== "en" && locale !== "pt") return null;
 	const t = copy[locale];
+	const source = new URL(pathname || `/${locale}`, SITE_URL).href;
 	const mail = (subject: string, body: string) =>
-		`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+		`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${body}\nSource: ${source}\n`)}`;
 	return (
 		<div className={compact ? "mt-5" : "mt-6"} data-contact-paths={compact ? "hero" : "contact"}>
 			<div className="flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:gap-x-6">
