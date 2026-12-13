@@ -32,6 +32,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Test exact public-copy approval scope
+        run: python3 -m unittest discover -s scripts/tests -p 'test_public_copy_approval.py'
       - name: Scan public-surface files for forbidden terms
         run: |
           set -uo pipefail
@@ -81,6 +83,12 @@ jobs:
             hits=$(printf '%s\n' "${FILES[@]}" \
               | xargs -d '\n' grep -niE -- "$pattern" 2>/dev/null \
               | grep -v 'stealth-allow' || true)
+            if [ -n "$hits" ]; then
+              if ! hits=$(printf '%s\n' "$hits" | python3 scripts/filter-approved-public-copy.py "$pattern"); then
+                echo "::error::Public-copy approval validation failed."
+                exit 1
+              fi
+            fi
             if [ -n "$hits" ]; then
               echo "::error::Forbidden term match (pattern: $pattern)"
               echo "$hits" | sed 's/^/  /'
