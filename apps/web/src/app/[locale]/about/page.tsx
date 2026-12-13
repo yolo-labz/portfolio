@@ -26,83 +26,33 @@ interface ClaimEvidence {
 
 const claimEvidenceMap: ClaimEvidence[] = [
 	{
-		evidenceType: "public-repo",
-		url: "https://github.com/yolo-labz/claude-classroom-submit",
+		evidenceType: "public-pr",
+		url: "https://github.com/yolo-labz/quality-gates/pull/7",
 		status: "backed",
 	},
 	{
-		evidenceType: "public-repo",
-		url: "https://github.com/yolo-labz/claude-mac-chrome",
+		evidenceType: "public-commit",
+		url: "https://github.com/yolo-labz/anthropic-throttle-proxy/commit/f64a47136675dd79440c7d1b5378672eeccd0791",
 		status: "backed",
 	},
 	{
-		evidenceType: "public-repo",
-		url: "https://github.com/yolo-labz/linkedin-chrome-copilot",
+		evidenceType: "contribution-study",
+		url: "https://portfolio.home301server.com.br/en/projects/event-driven-retail",
 		status: "backed",
 	},
 	{
-		evidenceType: "public-repo",
-		url: "https://github.com/yolo-labz/wa",
+		evidenceType: "contribution-study",
+		url: "https://portfolio.home301server.com.br/en/projects/multilingual-rag",
 		status: "backed",
 	},
 	{
-		evidenceType: "public-repo",
-		url: "https://github.com/yolo-labz/kokoro-speakd",
+		evidenceType: "contribution-study",
+		url: "https://portfolio.home301server.com.br/en/projects/compliance-tax-agent",
 		status: "backed",
 	},
 	{
-		evidenceType: "public-repo",
-		url: "https://github.com/yolo-labz/fand",
-		status: "backed",
-	},
-	{
-		evidenceType: "anonymized-writeup",
-		url: "https://blog.home301server.com.br/tags/nixos/",
-		status: "unbacked-anonymized-pending",
-	},
-	{
-		evidenceType: "anonymized-writeup",
-		url: "https://blog.home301server.com.br/posts/2026-04-26-compliance-grade-rag-tier1-banking",
-		status: "unbacked-anonymized-pending",
-	},
-	{
-		evidenceType: "anonymized-writeup",
-		url: "https://blog.home301server.com.br/posts/2026-05-17-event-driven-retail-bff-broker-dispatcher",
-		status: "unbacked-anonymized-pending",
-	},
-	{
-		evidenceType: "anonymized-writeup",
-		url: "https://blog.home301server.com.br/posts/2026-05-31-aws-bedrock-lambda-legal-rag",
-		status: "unbacked-anonymized-pending",
-	},
-	{
-		evidenceType: "anonymized-writeup",
-		url: "https://blog.home301server.com.br/posts/2026-06-14-multilingual-edu-chatbot",
-		status: "unbacked-anonymized-pending",
-	},
-	{
-		evidenceType: "anonymized-writeup",
-		url: "https://blog.home301server.com.br/",
-		status: "unbacked-anonymized-pending",
-	},
-	{
-		evidenceType: "public-repo",
-		url: "https://github.com/yolo-labz/deps-train",
-		status: "backed",
-	},
-	{
-		evidenceType: "blog-post",
-		url: "https://blog.home301server.com.br/posts/2026-05-13-slsa-sigstore-solo-dev-supply-chain",
-		status: "backed",
-	},
-	{
-		evidenceType: "blog-post",
-		url: "https://blog.home301server.com.br/posts/2026-07-11-git-rulesets-hooks-defense-in-depth",
-		status: "backed",
-	},
-	{
-		evidenceType: "blog-post",
-		url: "https://blog.home301server.com.br/posts/2026-05-14-nixos-fleet-multi-agent-worktree-guards",
+		evidenceType: "proof-of-concept-study",
+		url: "https://portfolio.home301server.com.br/en/projects/legal-domain-rag",
 		status: "backed",
 	},
 ];
