@@ -62,6 +62,55 @@ test.beforeEach(async ({ page }) => {
 	});
 });
 
+// Evidence labels and destinations must remain paired when locale copy changes.
+const ABOUT_EVIDENCE = [
+	{
+		locale: "en",
+		rowCount: 6,
+		pairs: [
+			[
+				"quality-gates: a validation fix and regression tests",
+				"https://github.com/yolo-labz/quality-gates/pull/7",
+			],
+		],
+	},
+	{
+		locale: "pt",
+		rowCount: 6,
+		pairs: [
+			[
+				"quality-gates: correção de validação e regressões",
+				"https://github.com/yolo-labz/quality-gates/pull/7",
+			],
+		],
+	},
+	{
+		locale: "es",
+		rowCount: 16,
+		pairs: [
+			["Plugins de Claude Code publicados", "https://github.com/yolo-labz/claude-classroom-submit"],
+			[
+				"Herramientas de flujo de trabajo para Chrome/macOS",
+				"https://github.com/yolo-labz/claude-mac-chrome",
+			],
+			["Copilot de LinkedIn", "https://github.com/yolo-labz/linkedin-chrome-copilot"],
+		],
+	},
+] as const;
+
+for (const { locale, rowCount, pairs } of ABOUT_EVIDENCE) {
+	test(`${locale} About evidence keeps labels paired with their destinations`, async ({ page }) => {
+		await page.goto(`/${locale}/about`);
+		const rows = page.locator("main table tbody tr");
+		await expect(rows).toHaveCount(rowCount);
+		for (const [label, href] of pairs) {
+			const row = rows.filter({ has: page.getByRole("cell", { name: label, exact: true }) });
+			await expect(row).toHaveCount(1);
+			await expect(row.getByRole("link")).toHaveAttribute("href", href);
+		}
+	});
+}
+
 // Card-copy guard, moved here with the card it protects: kokoro-speakd is a
 // flagship card now, and the brand-positioning corpus marks its old latency
 // tokens as needs-measurement. The card must state the boundary instead.

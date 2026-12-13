@@ -26,6 +26,40 @@ interface ClaimEvidence {
 
 const claimEvidenceMap: ClaimEvidence[] = [
 	{
+		evidenceType: "public-pr",
+		url: "https://github.com/yolo-labz/quality-gates/pull/7",
+		status: "backed",
+	},
+	{
+		evidenceType: "public-commit",
+		url: "https://github.com/yolo-labz/anthropic-throttle-proxy/commit/f64a47136675dd79440c7d1b5378672eeccd0791",
+		status: "backed",
+	},
+	{
+		evidenceType: "contribution-study",
+		url: "https://portfolio.home301server.com.br/en/projects/event-driven-retail",
+		status: "backed",
+	},
+	{
+		evidenceType: "contribution-study",
+		url: "https://portfolio.home301server.com.br/en/projects/multilingual-rag",
+		status: "backed",
+	},
+	{
+		evidenceType: "contribution-study",
+		url: "https://portfolio.home301server.com.br/en/projects/compliance-tax-agent",
+		status: "backed",
+	},
+	{
+		evidenceType: "proof-of-concept-study",
+		url: "https://portfolio.home301server.com.br/en/projects/legal-domain-rag",
+		status: "backed",
+	},
+];
+
+// Preserve the original Spanish evidence order until its localized claims are reviewed.
+const spanishClaimEvidenceMap: ClaimEvidence[] = [
+	{
 		evidenceType: "public-repo",
 		url: "https://github.com/yolo-labz/claude-classroom-submit",
 		status: "backed",
@@ -125,7 +159,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 	setRequestLocale(locale);
 	const t = await getTranslations("About");
 
-	// Localized claim labels, indexed parallel to `claimEvidenceMap`.
+	const localizedClaimEvidenceMap = locale === "es" ? spanishClaimEvidenceMap : claimEvidenceMap;
+
+	// Localized claim labels follow the selected evidence map in the same order.
 	const claims = t.raw("claims") as string[];
 	const statusLabels = { backed: t("statusBacked"), pending: t("statusPending") };
 
@@ -176,7 +212,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 									</tr>
 								</thead>
 								<tbody>
-									{claimEvidenceMap.map((row, i) => (
+									{localizedClaimEvidenceMap.map((row, i) => (
 										<tr
 											key={row.url + claims[i]}
 											className="border-b border-border align-top last:border-b-0"

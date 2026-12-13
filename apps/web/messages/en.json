@@ -18,27 +18,27 @@
 		"es": "Español"
 	},
 	"Hero": {
-		"headingLead": "AI stacks fail their first audit at three seams:",
-		"headingSeams": "prompt provenance, retrieval lineage, output attestation.",
-		"body": "In that work the audit trail is the deliverable. A number without a source span is a compliance failure, so the architecture never trusts the model to remember where it read something. Built to LGPD, BCB 4.893, and the EU AI Act Art. 12 logging mandate.",
-		"lead": "I build RAG and agent systems for regulated work: banking, tax, legal.",
-		"proofLabel": "Proof",
-		"proof": "Tax-filing agent capped at 40 tool turns per filing, every number re-validated against its source span."
+		"headingLead": "Backend and applied AI",
+		"headingSeams": "for connected systems, data, and workflows.",
+		"body": "Team contributions, service contracts, and implementation decisions. These cases describe my scope in extraction and validation, information retrieval, and backend integrations.",
+		"lead": "I am a software engineer focused on backend systems, applied AI, and system integration. I work with Python, Go, and TypeScript.",
+		"proofLabel": "Case",
+		"proof": "Structured extraction and validation in an IRPF tax-review agent for ASA Investments through Sciensa."
 	},
 	"Index": {
 		"heading": "Index of work",
 		"caseFile": "Case file",
 		"repository": "Repository",
-		"note": "Client work is anonymized. Repositories are public under <link>github.com/yolo-labz</link>.",
+		"note": "The cases identify my scope and the consultancy/client relationship. Public code at <link>github.com/yolo-labz</link>.",
 		"renderAlt": "A green goblin with pointed ears and fangs types on a keyboard."
 	},
 	"CaseFiles": {
-		"heading": "Four decision records from regulated work",
+		"heading": "Contributions to client projects",
 		"read": "Read the full record"
 	},
 	"FleetCases": {
 		"heading": "Agents under controls: five decision records",
-		"intro": "Three come from my own agent fleet and two from public repositories you can open. Each one is the record I would write for client work: the constraint, the decision, the number, the cost.",
+		"intro": "Records from my agent environment and contributions to public repositories, including context, decisions, implementation, and limitations.",
 		"read": "Read the record",
 		"code": "Open the code"
 	},
@@ -173,43 +173,47 @@
 		]
 	},
 	"Experience": {
-		"heading": "Experience",
-		"intro": "Shipped systems and the outcomes they moved.",
+		"heading": "Selected experience",
+		"intro": "Contributions in backend systems, AI, and system integration.",
 		"entries": [
 			{
-				"role": "Compliance-Grade AI Architect / Cloud Architect",
-				"company": "Tier-1 IT services group · LATAM",
-				"period": "Jul 2025 to Present",
-				"current": true,
+				"role": "Backend and AI",
+				"company": "Stefanini / Gauge · Pearson",
+				"period": "",
+				"current": false,
 				"deliverables": [
-					"Contributed to a compliance-grade RAG on Azure OpenAI: decision provenance, audit-trail logging, frozen-eval regression checks for regulated workloads",
-					"Built the backend and data layer of a multilingual education assistant: bilingual PT/EN, over 699K enrollment records",
-					"Stood up multi-cloud Terraform (Azure + GCP). Environment provisioning dropped below 10 minutes",
-					"Cut cloud spend 30% via Lambda right-sizing and reserved-capacity planning"
+					"Contributed to the backend and data layer of a PT/EN education RAG using Azure OpenAI, LangChain, PostgreSQL, and pgvector.",
+					"Work with LangGraph agents, application integrations, data workflows, and observability."
 				]
 			},
 			{
-				"role": "Systems Software Engineer",
-				"company": "Telecom carrier · LATAM",
-				"period": "Oct 2024 to Sep 2025",
+				"role": "Backend and document processing",
+				"company": "Sciensa · ASA Investments",
+				"period": "",
 				"current": false,
 				"deliverables": [
-					"Designed serverless ETL on AWS Lambda + Step Functions for tier-1 telecom billing data",
-					"Published Terraform modules provisioning multi-region infrastructure in under 10 minutes",
-					"Rolled out a CloudWatch observability stack: dashboards, alarms, automated incident response",
-					"Hardened the release pipeline with Sigstore + SLSA provenance for a regulated supply chain"
+					"Contributed structured extraction, schema validation, citation checks, and source references to an IRPF tax-review agent.",
+					"Fixes and automated regression checks compared with a main-branch baseline for team review."
 				]
 			},
 			{
-				"role": "Senior Software Engineer",
-				"company": "Product engineering studio · e-commerce / fintech / logistics",
-				"period": "Jul 2021 to Oct 2024",
+				"role": "Backend and retail integrations",
+				"company": "Globalsys · Reserva / AR&CO",
+				"period": "",
 				"current": false,
 				"deliverables": [
-					"Delivered 12+ production systems across e-commerce, fintech, and logistics",
-					"Worked on an event-driven BFF + Broker + Dispatcher retail commerce backend: outbox pattern, idempotency keys",
-					"Introduced GitHub Actions matrix CI with gitleaks + OSV-Scanner for supply-chain hygiene",
-					"Set the architecture and release-gate standards adopted across multiple squads"
+					"Contributed payment, push, and marketplace integrations within the existing BFF, Broker, and Dispatcher architecture.",
+					"Go and TypeScript, service contracts, and handling asynchronous delivery and retries with outbox processing and idempotency."
+				]
+			},
+			{
+				"role": "Software engineering and proof of concept",
+				"company": "UltraCon · Global Hitss / Claro",
+				"period": "",
+				"current": false,
+				"deliverables": [
+					"Worked on an UltraCon assignment in the Global Hitss/Claro context.",
+					"Contributed document-processing proof-of-concept components with Go, Python, AWS Lambda, Step Functions, and Terraform."
 				]
 			}
 		]
@@ -225,35 +229,25 @@
 	},
 	"About": {
 		"metaTitle": "About | Pedro Balbino",
-		"metaDescription": "Compliance-Grade AI Architect for regulated LATAM & global workloads. Production RAG, agent systems, and MCP integrations with audit trails and decision provenance. Every claim maps to verifiable evidence.",
-		"category": "Compliance-Grade AI Architect for Regulated LATAM & Global Workloads",
-		"diagnostic": "Regulated AI stacks fail their first audit at three seams: prompt provenance, retrieval lineage, output attestation. The fix is architectural. A data plane, a control plane, and a compliance plane running as a sidecar: an append-only ledger that records what happened, signed, outside the request path.",
-		"summary": "The proof splits two ways. Open source first, because it's checkable: six open-source tools on github.com/yolo-labz, plus AI extraction and job-pipeline demo projects with their source open. The client work is team-built, anonymized, under NDA. There I contributed to a regulated IRPF tax-filing agent (field extraction, structured-output validation), built the backend and data layer of a multilingual education chatbot, worked on an event-driven retail commerce backend, and contributed to a legal-domain RAG proof-of-concept. The hard numbers I can show you are the ones in the repos.",
-		"claimEvidenceHeading": "Claim → Evidence",
-		"claimEvidenceIntro": "Each claim maps to an artifact. Public repos link straight to source. Rows marked \"writeup pending\" are anonymized client writeups: the architecture ships, the client name never does.",
-		"tableHeaderClaim": "Claim",
-		"tableHeaderEvidence": "Evidence",
-		"tableHeaderStatus": "Status",
-		"evidenceAnonymized": "anonymized writeup",
-		"statusBacked": "backed",
-		"statusPending": "writeup pending",
+		"metaDescription": "Backend and AI engineer. Contributions to RAG, agents, data, and integrations with Python, Go, and TypeScript, alongside public code and technical studies.",
+		"category": "Backend and AI engineering",
+		"diagnostic": "I work at the connections between APIs, data, and processing workflows. In AI, I focus on context retrieval, output validation, and application integration. In backend systems, I work with service contracts, messaging, and retries.",
+		"summary": "Through Stefanini/Gauge, I contributed backend and data work on Pearson projects. At Sciensa, I worked on extraction and validation for ASA Investments. Through Globalsys, I contributed payments, push, and marketplace integrations for Reserva/AR&CO's backend. My experience also includes a 2024 legal RAG proof of concept. The public contributions below show fixes, tests, and implementation decisions.",
+		"claimEvidenceHeading": "Work and sources",
+		"claimEvidenceIntro": "Code, changes, and studies that make the described scope inspectable. A client-contribution study and a public PR provide different kinds of evidence.",
+		"tableHeaderClaim": "Work",
+		"tableHeaderEvidence": "Source",
+		"tableHeaderStatus": "Type",
+		"evidenceAnonymized": "Technical study",
+		"statusBacked": "public source",
+		"statusPending": "in preparation",
 		"claims": [
-			"Claude Code plugins shipped",
-			"Chrome/macOS workflow tooling",
-			"LinkedIn copilot",
-			"WhatsApp daemon (Go, hexagonal)",
-			"TTS daemon (Python, ONNX, PyPI)",
-			"Apple Silicon thermal daemon (Rust)",
-			"Multi-host NixOS fleet (152 modules, 153 PRs)",
-			"Regulated banking compliance RAG (contributor)",
-			"Event-driven retail commerce backend (backend engineer)",
-			"Legal-domain RAG, proof of concept (contributor)",
-			"Multilingual education chatbot, backend and data layer (consultant)",
-			"IRPF tax-filing agent, extraction and validation (team)",
-			"Dependency-update merge train for GitHub organisations (public, tested on Python 3.10, 3.12, 3.14)",
-			"Signed releases for open-source plugins (Sigstore)",
-			"Supply-chain and CI practice: git rulesets and hooks as defence in depth",
-			"Multi-agent worktree guards on a 4-host NixOS fleet"
+			"quality-gates: a validation fix and regression tests",
+			"anthropic-throttle-proxy: watchdog scrape failures",
+			"Reserva/AR&CO, through Globalsys: retail integrations",
+			"Pearson, through Stefanini/Gauge: PT/EN education RAG",
+			"ASA Investments, through Sciensa: IRPF extraction and validation",
+			"Legal RAG: a contribution to a 2024 proof of concept"
 		]
 	},
 	"Thesis": {
@@ -271,40 +265,40 @@
 	},
 	"Projects": {
 		"compliance-tax-agent": {
-			"tagline": "A typed-tool LLM agent for Brazilian tax filings. One hallucinated number is a compliance failure. So: schema-validated steps, forced citation, a hard turn ceiling.",
-			"description": "A Brazilian income-tax (IRPF) filing agent built by a six-engineer team. The loop is bounded at ≤40 turns per filing; each step is a schema-validated tool call; retrieval is scoped to the filing year. Every emitted number cites its source span and gets re-validated against that span before it lands in the return. My part: field extraction and structured-output validation for the individual filing sections. The decision log is append-only, so any filing can be replayed.",
-			"problemStatement": "A regulated tax-filing agent cannot hallucinate one numerical field. Every output has to replay for a five-year audit window under LGPD, on-premise, no data egress. General-purpose RAG fails this twice: it can't prove where a number came from, and it can't bound how long the agent thinks.",
-			"solutionSummary": "The loop caps at ≤40 turns per filing. The router rejects any cross-year retrieval hit. Forced citation plus post-hoc span validation: the model's arithmetic is never trusted blind. A deterministic anomaly-rule layer catches out-of-policy values before they land, and the audit ledger is append-only, anchored to a transparency log. Per-field retry avoids re-running the whole filing. Rejected: one big-context prompt (no provenance) and an open-ended loop (no audit ceiling).",
-			"constraint": "LGPD plus a five-year audit-replay mandate, on-premise, zero data egress. One hallucinated numerical field is a regulatory failure.",
-			"decision": "Bound the agent at ≤40 typed-tool turns per filing. Scope retrieval to the filing year, reject cross-year hits at the router. Force every number to cite, then re-validate it against its source span before it lands. Rejected: a single large-context prompt (no provenance), an unbounded loop (no audit ceiling).",
-			"outcome": "By construction the agent has no path to emit an unsourced number. Every figure re-validates against its source span; a deterministic rule layer gates out-of-policy values. This is a design property. It holds on day one and it holds the same at year five."
+			"tagline": "A contribution to IRPF data extraction and validation for ASA Investments through Sciensa.",
+			"description": "At Sciensa, providing services to ASA Investments, I contributed to an agent for reviewing Brazilian IRPF tax filings. My work included structured extraction by document section, schema validation, citation checks, and automated regression checks as part of the team.",
+			"problemStatement": "Extracting fields from a filing requires retaining the relationship between each value, page, and source passage. Reviewers need to identify inconsistencies and track the effects of extraction changes.",
+			"solutionSummary": "I worked on Python/FastAPI services with schema-validated tool calls and structured outputs. The contribution included source references for extracted fields, source-span checks, anomaly rules, and comparisons against a main-branch baseline.",
+			"constraint": "Extracted fields needed references useful for checking and human review. Changes to extraction required comparison with a known baseline.",
+			"decision": "Separate extraction from validation, apply schemas to calls and outputs, and record source references. Compare changes against a main-branch baseline and retain the results for team review.",
+			"outcome": "Contributed extraction fixes, field validation, and automated regression checks. The workflow compared changes with the main-branch baseline and recorded the results for team review."
 		},
 		"event-driven-retail": {
-			"tagline": "A multi-channel commerce backend where every state change is idempotent and auditable. Go + TypeScript on Kafka, outbox pattern, retry-safe effects.",
-			"description": "An event-driven retail commerce backend across multiple sales surfaces. A BFF fronts the channels, a broker fans domain events out to dispatchers, and the transactional outbox publishes each event once per committed transaction. Idempotency keys make every downstream effect safe to retry. My part: payment, push-notification, and marketplace integrations inside this architecture.",
-			"problemStatement": "In multi-channel commerce the same order can arrive twice and a partner webhook can fire three times. The ledger still has to stay exactly right under load.",
-			"solutionSummary": "BFF + Broker + Dispatcher. The broker decouples producers from consumers. The transactional outbox publishes each event once per committed write, and idempotency keys dedupe at every effect boundary. Kafka carries the event log; Go and TypeScript services consume it. Retries are safe by construction, so a flaky partner degrades gracefully instead of corrupting state.",
-			"constraint": "The legacy path couldn't scale checkout under load and had no regulator-traceable audit trail. The cutover couldn't stop the business selling. The same order can arrive twice and a webhook can fire repeatedly; the ledger must stay exactly right anyway.",
-			"decision": "Carve domain capabilities into a BFF + Broker + Dispatcher. Publish via a transactional outbox, once per committed write. Make every downstream effect idempotent so retries are safe by construction. Rejected: a big-bang rewrite (the business can't stop selling), synchronous point-to-point calls (cascading failure), at-least-once delivery without dedupe (double effects).",
-			"outcome": "Retry-safe, idempotent effects: a flaky partner degrades gracefully instead of corrupting the ledger, and every state change traces through the event log. My integrations shipped without regressing the checkout path."
+			"tagline": "A backend integration contribution within an existing retail architecture, using Go and TypeScript.",
+			"description": "Through Globalsys, I contributed to payment, push, and marketplace integrations for Reserva/AR&CO's backend. My work focused on those integrations within the existing architecture and team.",
+			"problemStatement": "Payments, notifications, and marketplaces participate in the commerce workflow through different contracts and events. Integrations must handle provider responses, intermediate failures, and retries while retaining their relationship to business state.",
+			"solutionSummary": "I worked with Go and TypeScript in components organized as BFF, Broker, and Dispatcher. The contribution involved API contracts, provider integrations, and event-driven processing. Outbox processing and idempotency were part of handling asynchronous delivery and retries.",
+			"constraint": "The work had to fit existing service contracts and codebase organization. My contribution remained focused on payment, push, and marketplace integrations.",
+			"decision": "Work at the existing architecture's integration boundaries, connecting providers and handling asynchronous delivery. Use the workflow's outbox and idempotency mechanisms to handle retries.",
+			"outcome": "The payment, push, and marketplace integrations were implemented in the existing codebase. My contribution covered provider connections and asynchronous workflows while preserving the architecture's organization."
 		},
 		"legal-domain-rag": {
-			"tagline": "Per-jurisdiction retrieval with a deterministic citation validator. Every answer grounds in a real source. AWS Bedrock + Lambda + pgvector.",
-			"description": "A legal-tech RAG proof-of-concept (2024) I contributed to, over a multi-jurisdiction corpus. Each jurisdiction gets its own pgvector index, so retrieval never bleeds across legal regimes. A deterministic citation validator checks that every cited passage exists and supports the claim before the answer returns. Serverless on AWS Bedrock + Lambda: cost tracks usage, not idle capacity.",
-			"problemStatement": "In legal work a fabricated or mis-attributed citation is malpractice. An answer grounded in the wrong jurisdiction is worse than no answer. Doing it by hand doesn't scale.",
-			"solutionSummary": "Per-jurisdiction pgvector indexes keep retrieval inside the correct legal regime. A deterministic validator confirms every cited span exists and supports the statement before generation returns; the model is never trusted to cite from memory. AWS Bedrock handles inference, Lambda keeps it serverless and cost-bounded.",
-			"constraint": "A fabricated citation is malpractice. A cross-jurisdiction answer is worse than none. Manual documentation doesn't scale.",
-			"decision": "Isolate retrieval per jurisdiction so a query can't pull from the wrong regime. Gate generation behind a deterministic citation validator that confirms every cited span exists and supports the claim. Rejected: a single shared index (cross-regime bleed), trusting model-generated citations (hallucination risk).",
-			"outcome": "A working proof-of-concept. Every citation is validated against the source, never generated from memory, and per-jurisdiction isolation keeps answers inside the correct regime."
+			"tagline": "A contribution to a 2024 legal RAG proof of concept using AWS Bedrock, Lambda, and pgvector.",
+			"description": "In 2024, I contributed to a legal RAG proof of concept using AWS Bedrock, Lambda, and pgvector indexes by jurisdiction. The work included context retrieval and source-reference validation.",
+			"problemStatement": "Legal retrieval needs to account for jurisdiction and allow readers to check the references used in an answer. The prototype explored how to organize retrieval and validate those references.",
+			"solutionSummary": "I contributed retrieval components organized by jurisdiction and citation validation. AWS Bedrock and Lambda supported the serverless workflow, with pgvector in the retrieval layer.",
+			"constraint": "The scope was a proof of concept. Retrieval needed to account for jurisdiction and expose references that could be checked.",
+			"decision": "Organize retrieval by jurisdiction and include citation validation in the workflow. Use AWS Bedrock, Lambda, and pgvector to explore the component integration.",
+			"outcome": "The work formed a proof of concept with jurisdiction-aware retrieval and citation validation. My contribution remained within that prototype scope."
 		},
 		"multilingual-rag": {
-			"tagline": "A bilingual (PT/EN) education chatbot. I built the backend and data layer as an external consultant: grounded retrieval, frozen-eval regression checks, precision measured on held-out questions before every rollout. Azure OpenAI + LangChain + pgvector.",
-			"description": "A retrieval-augmented education chatbot over 699K+ enrollment records, bilingual PT/EN. I built the backend and data layer as an external consultant. Grounded retrieval keeps answers tied to the knowledge base, and a frozen evaluation set gates every rollout: precision gets measured on held-out questions before a change ships, so the knowledge base improves instead of regressing silently. Azure OpenAI + LangChain + pgvector under the hood.",
-			"problemStatement": "A multilingual education assistant can't regress silently. A prompt or model change that helps one language can quietly degrade another, and nobody notices until the users do.",
-			"solutionSummary": "Grounded retrieval anchors answers to the knowledge base, not the model's memory. A frozen-eval suite measures precision on a held-out question set before any rollout, so a change that improves one cohort can't silently degrade another. Azure OpenAI for inference, pgvector for retrieval.",
-			"constraint": "Across many languages, a change that helps one cohort can silently degrade another. You find out from the users.",
-			"decision": "Ground every answer in the knowledge base and gate rollouts behind a frozen evaluation set: precision measured on held-out questions before shipping. Rejected: ungated prompt iteration (silent regressions), ungrounded generation (hallucination at scale).",
-			"outcome": "The frozen-eval gate blocks silent regressions before they reach users. Precision is measured every rollout, never assumed."
+			"tagline": "A backend and data contribution to a PT/EN education RAG for Pearson through Stefanini/Gauge.",
+			"description": "Through Stefanini, in Gauge's work for Pearson, I contributed to the backend and data layer of a bilingual Portuguese/English education RAG. The system used Azure OpenAI, LangChain, PostgreSQL, and pgvector.",
+			"problemStatement": "The application needed to retrieve educational context and connect it to questions in Portuguese and English. Integration required retaining the relationship between the data, retrieved context, and presented answer.",
+			"solutionSummary": "I worked on connecting context retrieval to the application and on backend and data components. Azure OpenAI supported generation, LangChain connected the workflow, and PostgreSQL with pgvector supported data storage and retrieval.",
+			"constraint": "The workflow needed to support Portuguese and English and connect context retrieval with the application's contracts.",
+			"decision": "Integrate retrieval, generation, and data components through clear contracts. Work on response validation and context traceability within the application workflow.",
+			"outcome": "Contributed to backend and data components connecting context retrieval with the application. The work integrated AI services and persistence into the bilingual education workflow."
 		},
 		"ai-document-processor": {
 			"tagline": "A format-agnostic ingestion pipeline where every extracted field traces back to its source span. PDF/DOCX/image → OCR → classify → extract → queryable JSONB.",
@@ -436,13 +430,13 @@
 			"solutionSummary": "Subscribe only to the events the sidebar needs and retain a live manifest."
 		},
 		"quality-gates-selftest": {
-			"tagline": "A repository that ships three required checks ran its own test suites on no pull request. Turning CI on found a shell bug on the first run, and a new suite found a switch that did nothing.",
-			"description": "quality-gates packages three CI gates as one GitHub Action: code-slop, alignment and a Gherkin linter. Consumers pin it by commit, and on the public wa repository it is a required check. On 10 August 2026 the repository had zero workflows and zero runs, so the gate suites ran on no pull request. A bug in a gate would have reached every consumer on the next pin bump with nothing in between.",
-			"problemStatement": "A green merge was read as evidence of an effect it did not have. The suites existed: 9 discrimination tests for the Gherkin linter, 7 for its wrapper, the dependency ratchet. None ran in CI. alignment-gate had no suite at all while being a required check on wa. The same audit measured how far the checks reach. wa has 11 required checks. The six private fleet repositories returned 403 on branch protection and have none, so the same action there is a signal that can be merged over.",
-			"solutionSummary": "A selftest workflow runs shell syntax checks, shellcheck, the three suites and actionlint over action.yml, with actionlint installed from a pinned tarball and a SHA-256 check. Then 27 discrimination cases for alignment-gate, each rule paired with the near miss that must not fire. Then branch protection on the repository itself: two required contexts, squash only, up to date before merge.",
-			"constraint": "A gate that flags everything gets switched off, and one that flags nothing certifies unfinished work. Testing one direction catches neither. A repository whose product is supply-chain hardening also could not fetch its own linter through curl piped to bash.",
-			"decision": "Pair every rule with its near miss, run the suites on every pull request, and state in the README which repositories the action gates and which it only reports on. The README says the repository sat in the gap it documents, and the next pull request closes it.",
-			"outcome": "Shellcheck, switched on in the first pull request, found `A && B || C` in alignment-gate: when the path scan failed it also ran the diff scan and joined two outputs. The 27 cases found on their first run that ALIGN_FAIL_ON_DEBUG=1 did nothing, because the toggle only downgrades errors and the rule was declared a warning. One word fixed it. Cost: 139 added lines in the first pull request and 214 in the second."
+			"tagline": "CI and regression work in quality-gates itself: a Bash flow fix and a failure option made effective.",
+			"description": "In August 2026, I contributed validation work to quality-gates itself. The work added CI execution for its suites and alignment-gate regression tests that exposed concrete validator behavior defects.",
+			"problemStatement": "Existing suites were not run on every PR. A Bash mode-selection expression could execute different analysis paths in one check, and the option to fail on debug artifacts did not change the severity.",
+			"solutionSummary": "I added a workflow to run the suites and validate the Action files. I fixed mode selection with an explicit conditional and corrected the debug rule's severity. The tests cover violations and similar cases that should be accepted.",
+			"constraint": "Checks needed to distinguish violations from valid cases and make configuration options' effects observable.",
+			"decision": "Run the suites in the repository's own CI and pair each rule with a failing case and a passing near miss. Use explicit conditionals to select the analysis path.",
+			"outcome": "The fixes were merged in public PRs. On the regression PR's submitted commit, the suites and workflow validation passed. The record exposes the change and its specific result for inspection."
 		}
 	},
 	"ProjectDetail": {

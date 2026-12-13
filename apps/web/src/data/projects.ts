@@ -36,7 +36,7 @@ export interface Project {
 // (yolo-labz/.github docs/brand-positioning.md, the six named flagships), and
 // metrics that restate that corpus' required qualifiers rather than implying a
 // guarantee. A card that cannot link a public repo is not a flagship card, so the
-// anonymized client case studies stay in the array as deep dives with
+// client case studies stay in the array as deep dives with
 // featured: false. The rest render in a compact "open-source & demos" shelf.
 // No card may carry an invented number: corpus claims marked unsupported (SLSA
 // level, notarization, latency tokens) or needs-measurement (timings, adoption)
@@ -49,80 +49,53 @@ export interface Project {
 export const projects: Project[] = [
 	{
 		slug: "compliance-tax-agent",
-		title: "Compliance-grade tax-filing agent: Brazilian IRPF",
+		title: "ASA Investments · Sciensa: IRPF",
 		techStack: [
 			{ name: "Python", category: "language" },
-			{ name: "Typed-tool agent loop", category: "framework" },
-			{ name: "Forced citation + span validation", category: "framework" },
-			{ name: "Append-only audit ledger", category: "service" },
-			{ name: "LGPD · 5-year replay", category: "service" },
+			{ name: "FastAPI", category: "framework" },
 		],
-		metrics: [
-			{ label: "My role", value: "extraction + validation, on a 6-engineer team" },
-			{ label: "Agent ceiling", value: "≤40 typed-tool turns / filing" },
-			{ label: "Output attestation", value: "every number re-validated against its source span" },
-			{ label: "Audit", value: "LGPD · append-only decision ledger" },
-		],
+		metrics: [],
 		links: {},
 		featured: false,
 		hasArc: true,
 	},
 	{
 		slug: "event-driven-retail",
-		title: "Event-driven retail commerce backend",
+		title: "Reserva / AR&CO · Globalsys",
 		techStack: [
 			{ name: "Go", category: "language" },
 			{ name: "TypeScript", category: "language" },
 			{ name: "Kafka", category: "service" },
-			{ name: "PostgreSQL", category: "database" },
-			{ name: "Outbox · idempotency", category: "framework" },
 		],
-		metrics: [
-			{ label: "My role", value: "backend engineer · payment + marketplace integrations" },
-			{ label: "Architecture", value: "BFF + Broker + Dispatcher · event-driven" },
-			{ label: "Delivery", value: "transactional outbox + idempotency keys" },
-			{ label: "Stack", value: "Go · TypeScript" },
-		],
+		metrics: [],
 		links: {},
 		featured: false,
 		hasArc: true,
 	},
 	{
 		slug: "legal-domain-rag",
-		title: "Legal-domain RAG: per-jurisdiction retrieval, citations that hold",
+		title: "Legal RAG · POC",
 		techStack: [
 			{ name: "Python", category: "language" },
 			{ name: "AWS Bedrock", category: "service" },
 			{ name: "AWS Lambda", category: "service" },
-			{ name: "pgvector · per-jurisdiction", category: "database" },
-			{ name: "Citation validator", category: "framework" },
+			{ name: "pgvector", category: "database" },
 		],
-		metrics: [
-			{ label: "Stage", value: "proof-of-concept (2024)" },
-			{ label: "Retrieval", value: "per-jurisdiction indexes, no cross-regime bleed" },
-			{ label: "Citations", value: "deterministically validated, never from memory" },
-			{ label: "Cost", value: "serverless, usage-tracked" },
-		],
+		metrics: [],
 		links: {},
 		featured: false,
 		hasArc: true,
 	},
 	{
 		slug: "multilingual-rag",
-		title: "Multilingual education chatbot: grounded retrieval, PT/EN",
+		title: "Pearson · Stefanini / Gauge: RAG PT/EN",
 		techStack: [
 			{ name: "Python", category: "language" },
 			{ name: "Azure OpenAI", category: "service" },
 			{ name: "LangChain", category: "framework" },
 			{ name: "pgvector", category: "database" },
-			{ name: "Frozen-eval harness", category: "framework" },
 		],
-		metrics: [
-			{ label: "My role", value: "backend + data layer (consultant)" },
-			{ label: "Scale", value: "699K+ enrollment records" },
-			{ label: "Release gate", value: "frozen-eval, no silent regression" },
-			{ label: "Retrieval", value: "grounded, bilingual PT/EN" },
-		],
+		metrics: [],
 		links: {},
 		featured: false,
 		hasArc: true,
@@ -427,19 +400,12 @@ export const projects: Project[] = [
 	},
 	{
 		slug: "quality-gates-selftest",
-		title: "quality-gates: three gates the fleet pins, none of them had CI",
+		title: "quality-gates",
 		techStack: [
 			{ name: "Bash", category: "language" },
-			{ name: "Node.js", category: "language" },
 			{ name: "GitHub Actions", category: "infrastructure" },
-			{ name: "Gherkin AST", category: "service" },
 		],
-		metrics: [
-			{ label: "Before", value: "0 workflows, 0 runs, suites on no pull request" },
-			{ label: "Added", value: "27 discrimination cases for alignment-gate" },
-			{ label: "Found", value: "a shell bug and a switch that did nothing" },
-			{ label: "Cost", value: "139 and 214 added lines in two pull requests" },
-		],
+		metrics: [],
 		links: { source: "https://github.com/yolo-labz/quality-gates/pull/7" },
 		featured: false,
 		hasArc: true,
@@ -500,7 +466,7 @@ export const projects: Project[] = [
 ];
 
 // The home index and the case-study prev/next walk share one order: the four
-// anonymized client case files (decision records), then the six yolo-labz
+// client case files (decision records), then the six yolo-labz
 // flagship repositories. Everything else lives on the open-source shelf.
 const caseFileSlugs = [
 	"compliance-tax-agent",
