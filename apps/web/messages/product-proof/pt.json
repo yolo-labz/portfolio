@@ -1,0 +1,17 @@
+{
+	"title": "Proso: um produto distribuído publicamente para navegador",
+	"paragraphs": [
+		"Sou fundador e desenvolvedor de Proso e Lectrice, produtos da marca Yolo Labz. O Proso está disponível para Firefox; a página pública e o histórico de versões permitem conferir a distribuição do produto. O Lectrice continua como um esforço separado de desenvolvimento de aplicativo.",
+		"Um componente público de planejamento de fala mostra uma representação conjunta do texto de origem, dos segmentos falados e de uma temporização sintética. O repositório documenta a implementação e seus limites. A linha do tempo sintética permite testar um contrato antes de afirmar precisão acústica."
+	],
+	"proofs": [
+		{
+			"lead": "Confira a versão do Proso para Firefox: ",
+			"href": "https://addons.mozilla.org/en-US/firefox/addon/proso/versions/"
+		},
+		{
+			"lead": "Inspecione o componente: ",
+			"href": "https://github.com/phsb5321/proso-speech-planning"
+		}
+	]
+}
