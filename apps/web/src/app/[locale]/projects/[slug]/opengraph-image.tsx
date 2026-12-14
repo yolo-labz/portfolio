@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { getTranslations } from "next-intl/server";
+import { getCaseStudy } from "@/data/case-study-narratives";
 import { projects } from "@/data/projects";
 
 export const size = { width: 1200, height: 630 };
@@ -17,7 +18,9 @@ export default async function ProjectOGImage({
 	const { locale, slug } = await params;
 	const project = projects.find((p) => p.slug === slug);
 	const t = await getTranslations({ locale, namespace: "Projects" });
-	const tagline = project ? t(`${slug}.tagline`) : "";
+	const narrative = getCaseStudy(locale, slug);
+	const replacement = narrative?.mode === "replace" ? narrative : undefined;
+	const tagline = replacement?.sections[0]?.text ?? (project ? t(`${slug}.tagline`) : "");
 
 	return new ImageResponse(
 		<div
@@ -41,7 +44,7 @@ export default async function ProjectOGImage({
 						lineHeight: 1.2,
 					}}
 				>
-					{project?.title ?? "Project"}
+					{replacement?.title ?? project?.title ?? "Project"}
 				</div>
 				<div
 					style={{

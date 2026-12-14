@@ -1,7 +1,9 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "@/components/shared/icons";
+import { getCaseStudy } from "@/data/case-study-narratives";
 import { type Project, workIndex } from "@/data/projects";
 import { Link } from "@/i18n/navigation";
+import { CaseStudyNarrative } from "./case-study-narrative";
 
 interface ProjectDetailProps {
 	project: Project;
@@ -16,6 +18,9 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
 	const ui = useTranslations("ProjectDetail");
 	const index = useTranslations("Index");
 	const slug = project.slug;
+	const locale = useLocale();
+	const narrative = getCaseStudy(locale, slug);
+	const replacement = narrative?.mode === "replace" ? narrative : undefined;
 
 	// Optional narrative-arc fields, each guarded so a partial record never renders
 	// an empty row.
@@ -43,10 +48,10 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
 
 				<header className="mt-6 max-w-4xl">
 					<h1 className="text-step-5 leading-[1.1] font-semibold tracking-display text-balance">
-						{project.title}
+						{replacement?.title ?? project.title}
 					</h1>
 					<p className="mt-5 max-w-measure text-step-1 leading-body text-text-muted">
-						{t(`${slug}.tagline`)}
+						{replacement?.sections[0]?.text ?? t(`${slug}.tagline`)}
 					</p>
 				</header>
 
@@ -100,47 +105,63 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
 					</aside>
 
 					<div className="min-w-0 space-y-14 lg:col-span-8">
-						{arc.length > 0 && (
-							<section aria-labelledby="decision-record">
-								<h2 id="decision-record" className="text-step-2 font-semibold tracking-[-0.01em]">
-									{ui("decisionRecord")}
-								</h2>
-								<dl className="mt-6 border-t border-border">
-									{arc.map((key) => (
-										<div
-											key={key}
-											className="grid gap-x-8 gap-y-2 border-b border-border py-6 sm:grid-cols-[8rem_1fr]"
+						{replacement ? (
+							<CaseStudyNarrative narrative={replacement} locale={locale} />
+						) : (
+							<>
+								{arc.length > 0 && (
+									<section aria-labelledby="decision-record">
+										<h2
+											id="decision-record"
+											className="text-step-2 font-semibold tracking-[-0.01em]"
 										>
-											<dt className={`text-sm font-medium ${arcTone[key]}`}>{ui(key)}</dt>
-											<dd className="max-w-measure leading-body text-text">
-												{t(`${slug}.${key}`)}
-											</dd>
-										</div>
-									))}
-								</dl>
-							</section>
+											{ui("decisionRecord")}
+										</h2>
+										<dl className="mt-6 border-t border-border">
+											{arc.map((key) => (
+												<div
+													key={key}
+													className="grid gap-x-8 gap-y-2 border-b border-border py-6 sm:grid-cols-[8rem_1fr]"
+												>
+													<dt className={`text-sm font-medium ${arcTone[key]}`}>{ui(key)}</dt>
+													<dd className="max-w-measure leading-body text-text">
+														{t(`${slug}.${key}`)}
+													</dd>
+												</div>
+											))}
+										</dl>
+									</section>
+								)}
+
+								<section aria-labelledby="problem" className="max-w-measure">
+									<h2 id="problem" className="text-step-2 font-semibold tracking-[-0.01em]">
+										{ui("problemHeading")}
+									</h2>
+									<p className="mt-4 leading-body text-text-muted">
+										{t(`${slug}.problemStatement`)}
+									</p>
+								</section>
+
+								<section aria-labelledby="solution" className="max-w-measure">
+									<h2 id="solution" className="text-step-2 font-semibold tracking-[-0.01em]">
+										{ui("solutionHeading")}
+									</h2>
+									<p className="mt-4 leading-body text-text-muted">
+										{t(`${slug}.solutionSummary`)}
+									</p>
+								</section>
+
+								<section aria-labelledby="overview" className="max-w-measure">
+									<h2 id="overview" className="text-step-2 font-semibold tracking-[-0.01em]">
+										{ui("overviewHeading")}
+									</h2>
+									<p className="mt-4 leading-body text-text-muted">{t(`${slug}.description`)}</p>
+								</section>
+							</>
 						)}
-
-						<section aria-labelledby="problem" className="max-w-measure">
-							<h2 id="problem" className="text-step-2 font-semibold tracking-[-0.01em]">
-								{ui("problemHeading")}
-							</h2>
-							<p className="mt-4 leading-body text-text-muted">{t(`${slug}.problemStatement`)}</p>
-						</section>
-
-						<section aria-labelledby="solution" className="max-w-measure">
-							<h2 id="solution" className="text-step-2 font-semibold tracking-[-0.01em]">
-								{ui("solutionHeading")}
-							</h2>
-							<p className="mt-4 leading-body text-text-muted">{t(`${slug}.solutionSummary`)}</p>
-						</section>
-
-						<section aria-labelledby="overview" className="max-w-measure">
-							<h2 id="overview" className="text-step-2 font-semibold tracking-[-0.01em]">
-								{ui("overviewHeading")}
-							</h2>
-							<p className="mt-4 leading-body text-text-muted">{t(`${slug}.description`)}</p>
-						</section>
+						{narrative?.mode === "append" && (
+							<CaseStudyNarrative narrative={narrative} locale={locale} />
+						)}
 					</div>
 				</div>
 
