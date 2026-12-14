@@ -62,7 +62,10 @@ export function CommercialServices({ locale }: { locale: "en" | "pt" }) {
 							<div className="mt-6 lg:col-span-7 lg:mt-0">
 								<p className="text-base leading-body">{offer.problem}</p>
 								<p className="mt-4 text-sm leading-body text-text-muted">
-									<a href={offer.evidenceUrl} className="text-link underline underline-offset-4">
+									<a
+										href={offer.evidenceUrl}
+										className="inline-flex min-h-11 items-center py-2 text-link underline underline-offset-4"
+									>
 										{offer.evidence}
 									</a>
 								</p>
