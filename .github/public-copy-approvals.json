@@ -26,5 +26,15 @@
 		"apps/web/src/app/[locale]/about/page.tsx": "6670f9e3e934ba8b1dca7d8b3aa0acb4dde5e2a7f16652be0f3b5d3ca45abeda",
 		"apps/web/src/data/case-study-narratives.json": "cc84dba423e61350b01a9e41c2451823d294acf9f433e9421eabcd8444d6c994",
 		"apps/web/src/data/commercial-services.json": "b3192c0defa7fc65fccd3c79366c2695a923bf8892d7385ca3938191fbab98a9"
+	},
+	"product_proof": {
+		"authorization_sha256": "c4f9b50195afd86abace5b733ebc4ae357b0328fdb7248c490f086b81678f1e0",
+		"approved_copy_sha256": "e87a8a7786e1b1f0872160748e706cff499ce64eb332aa9cd9e1a7203e981164",
+		"scope": "Exact approved product-distribution sentence, identified by file bytes and the existing scan pattern. No personal career signal or other path is exempted."
+	},
+	"pattern_files": {
+		"\\bhire me\\b|\\bnext role\\b|\\bavailable for\\b": {
+			"apps/web/messages/product-proof/en.json": "f75287ce7e7bae39137830e9bcf1004b186ae9e999f8f81d287174e466848ff0"
+		}
 	}
 }

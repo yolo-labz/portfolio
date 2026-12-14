@@ -68,5 +68,49 @@ class PublicCopyApprovalTests(unittest.TestCase):
             MODULE.approved_paths(self.record, "Approved Example", self.root)
 
 
+    def scoped_product(self):
+        product = self.root / "product.json"
+        product.write_text('{"description": "Proso is available for Firefox."}\n')
+        pattern = r"\bhire me\b|\bnext role\b|\bavailable for\b"
+        self.record["pattern_files"] = {
+            pattern: {"product.json": hashlib.sha256(product.read_bytes()).hexdigest()}
+        }
+        return product, pattern, "product.json:1:Proso is available for Firefox.\n"
+
+    def test_scoped_product_approval_does_not_expand_legacy_or_other_paths(self):
+        _product, pattern, approved = self.scoped_product()
+        self.source.write_text('{"description": "I am available for consulting."}\n')
+        self.record["files"]["copy.json"] = hashlib.sha256(self.source.read_bytes()).hexdigest()
+        findings = [approved, "copy.json:1:I am available for consulting.\n",
+                    "other.json:1:Proso is available for Firefox.\n"]
+        self.assertEqual(MODULE.filter_findings(findings, self.record, pattern, self.root),
+                         findings[1:])
+
+    def test_personal_availability_changed_from_approved_product_is_not_filtered(self):
+        product, pattern, _approved = self.scoped_product()
+        product.write_text('{"description": "I am available for consulting."}\n')
+        findings = ["product.json:1:I am available for consulting.\n"]
+        self.assertEqual(MODULE.filter_findings(findings, self.record, pattern, self.root),
+                         findings)
+
+    def test_scoped_product_does_not_approve_another_pattern(self):
+        _product, _pattern, approved = self.scoped_product()
+        self.assertEqual(MODULE.filter_findings([approved], self.record, "Proso", self.root),
+                         [approved])
+
+    def test_scoped_product_invalid_digest_is_rejected(self):
+        _product, pattern, _approved = self.scoped_product()
+        self.record["pattern_files"][pattern]["product.json"] = "invalid"
+        with self.assertRaises(ValueError):
+            MODULE.approved_paths(self.record, pattern, self.root)
+
+    def test_scoped_product_outside_path_is_rejected(self):
+        _product, pattern, _approved = self.scoped_product()
+        self.record["pattern_files"][pattern] = {"../outside.json": "a" * 64}
+        with self.assertRaises(ValueError):
+            MODULE.approved_paths(self.record, pattern, self.root)
+
+
+
 if __name__ == "__main__":
     unittest.main()

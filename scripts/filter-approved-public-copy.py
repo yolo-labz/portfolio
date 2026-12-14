@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep scan findings unless the exact reviewed copy authorizes that name pattern."""
+"""Keep scan findings unless exact reviewed bytes authorize the matching pattern."""
 
 import hashlib
 import json
@@ -11,11 +11,15 @@ import sys
 def approved_paths(record, pattern, root):
     if record.get("schema_version") != 1:
         raise ValueError("Unsupported public-copy approval schema")
-    if pattern not in record["name_patterns"]:
-        return set()
+    selected = dict(record["files"]) if pattern in record["name_patterns"] else {}
+    scoped = record.get("pattern_files", {}).get(pattern, {})
+    for relative, expected in scoped.items():
+        if relative in selected and selected[relative] != expected:
+            raise ValueError("Conflicting approval file digests")
+        selected[relative] = expected
 
     permitted = set()
-    for relative, expected in record["files"].items():
+    for relative, expected in selected.items():
         path = Path(relative)
         if path.is_absolute() or ".." in path.parts:
             raise ValueError("Approval paths must stay inside the repository")
