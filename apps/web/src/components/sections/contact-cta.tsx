@@ -1,4 +1,5 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { ContactPaths } from "@/components/shared/contact-paths";
 import { ArrowUpRight } from "@/components/shared/icons";
 import { contactEvent } from "@/lib/analytics";
 import { CONTACT_EMAIL } from "@/lib/constants";
@@ -7,6 +8,8 @@ import { CONTACT_EMAIL } from "@/lib/constants";
 // decorative button pointing at it.
 export function ContactCTA() {
 	const t = useTranslations("Contact");
+	const hero = useTranslations("Hero");
+	const locale = useLocale();
 
 	return (
 		<section
@@ -20,9 +23,12 @@ export function ContactCTA() {
 						id="contact-heading"
 						className="text-step-6 leading-[1.05] font-semibold tracking-[-0.03em] text-balance"
 					>
-						{t("ctaPrimary")}
+						{locale === "es" ? t("ctaPrimary") : t("heading")}
 					</h2>
-					<p className="mt-6 max-w-measure text-step-1 leading-body text-text-muted">{t("body")}</p>
+					<p className="mt-6 max-w-measure text-step-1 leading-body text-text-muted">
+						{locale === "es" ? t("body") : hero("lead")}
+					</p>
+					<ContactPaths />
 				</div>
 				<div className="flex flex-col justify-end gap-6 lg:col-span-5">
 					<a

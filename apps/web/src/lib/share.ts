@@ -25,7 +25,7 @@ interface PageMeta {
 	path: string;
 	title: string;
 	description: string;
-	image?: { url: string; width: number; height: number; alt: string };
+	image?: { url: string; width: number; height: number; alt: string } | null;
 }
 
 // Children override a parent's `openGraph` wholesale in Next's metadata merge, which is
@@ -35,7 +35,7 @@ export function pageMeta({
 	path,
 	title,
 	description,
-	image = SHARE_IMAGE,
+	image = locale === "es" ? SHARE_IMAGE : null,
 }: PageMeta): Metadata {
 	const url = `/${locale}${path}`;
 	return {
@@ -50,12 +50,14 @@ export function pageMeta({
 				]),
 			),
 		},
-		openGraph: { title, description, type: "website", url, images: [image] },
+		openGraph: { title, description, type: "website", url, images: image ? [image] : [] },
 		twitter: {
-			card: "summary_large_image",
+			card: image ? "summary_large_image" : "summary",
 			title,
 			description,
-			images: [{ url: image.url, width: image.width, height: image.height, alt: image.alt }],
+			images: image
+				? [{ url: image.url, width: image.width, height: image.height, alt: image.alt }]
+				: [],
 		},
 	};
 }

@@ -19,14 +19,20 @@ export async function generateMetadata({
 	params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
 	const { locale } = await params;
+	const profile = await getTranslations({ locale, namespace: "About" });
 	return {
 		metadataBase: new URL(SITE_URL),
 		...pageMeta({
 			locale,
 			path: "",
-			title: "Pedro Balbino | Compliance-Grade AI Architect",
+			title:
+				locale === "es"
+					? "Pedro Balbino | Compliance-Grade AI Architect"
+					: `Pedro Balbino | ${profile("category")}`,
 			description:
-				"Compliance-grade AI architecture for regulated LATAM & global workloads: production RAG, agent systems, and MCP integrations with audit trails, decision provenance, and cost ceilings designed in from day one.",
+				locale === "es"
+					? "Compliance-grade AI architecture for regulated LATAM & global workloads: production RAG, agent systems, and MCP integrations with audit trails, decision provenance, and cost ceilings designed in from day one."
+					: profile("metaDescription"),
 		}),
 	};
 }
@@ -39,7 +45,7 @@ export function generateStaticParams() {
 	return routing.locales.map((locale) => ({ locale }));
 }
 
-const jsonLd = {
+const legacyJsonLd = {
 	"@context": "https://schema.org",
 	"@graph": [
 		{
@@ -74,10 +80,6 @@ const jsonLd = {
 	],
 };
 
-// JSON-LD content is a static constant — no user input, safe to serialize.
-// The replace call escapes < to prevent script injection per Next.js docs.
-const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
-
 export default async function LocaleLayout({
 	children,
 	params,
@@ -92,6 +94,34 @@ export default async function LocaleLayout({
 	}
 	setRequestLocale(locale);
 	const t = await getTranslations("Layout");
+	const profile = await getTranslations("About");
+	const jsonLd =
+		locale === "es"
+			? legacyJsonLd
+			: {
+					"@context": "https://schema.org",
+					"@graph": [
+						{ ...legacyJsonLd["@graph"][0], description: profile("metaDescription") },
+						{
+							...legacyJsonLd["@graph"][1],
+							jobTitle: profile("category"),
+							knowsAbout: [
+								"Backend engineering",
+								"Applied AI",
+								"Retrieval-Augmented Generation",
+								"LLM agents",
+								"API integration",
+								"PostgreSQL",
+								"pgvector",
+								"Go",
+								"TypeScript",
+								"Python",
+							],
+						},
+					],
+				};
+	// Approved catalogue strings only; preserve the script-boundary escaping.
+	const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 	// Only the namespaces the client components read cross the boundary; the rest
 	// of the catalogue stays on the server (see i18n/client-messages.ts).
 	const clientMessages = pickClientMessages(await getMessages());

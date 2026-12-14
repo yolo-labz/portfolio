@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { ContactPaths } from "@/components/shared/contact-paths";
 import { ArrowRight } from "@/components/shared/icons";
 import { workIndex } from "@/data/projects";
 import { Link } from "@/i18n/navigation";
@@ -50,6 +51,7 @@ export function WorkIndex() {
 							{hero("proof")}
 						</Link>
 					</p>
+					<ContactPaths compact />
 					<h2 className="sr-only">{t("heading")}</h2>
 					{/* Subgrid: every row shares one set of columns, sized to the longest name. */}
 					<ol className="mt-8 border-t border-border sm:mt-8 sm:grid sm:grid-cols-[max-content_minmax(0,1fr)_max-content] sm:gap-x-6 lg:mt-6">
