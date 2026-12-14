@@ -43,11 +43,10 @@ jobs:
     # MUST share the same version.
     container:
       image: mcr.microsoft.com/playwright:v1.65.1-noble
-      # --user 1000:1000 matches self-hosted runner's `notroot` host uid/gid.
-      # Without it, the container runs as root and bind-mount writes leave
-      # root-owned files in the runner workspace, breaking actions/checkout
-      # cleanup on every subsequent job (EACCES on .git/FETCH_HEAD).
-      options: --ipc=host --user 1000:1000
+      # Standard GitHub-hosted runners own bind mounts as uid 1001.
+      # The image's non-root pwuser is 1001:1001. Matching the owner lets
+      # checkout write runner command files without running as root.
+      options: --ipc=host --user 1001:1001
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
