@@ -12,6 +12,9 @@
 			},
 			"exposure": "codemode",
 			"timeout": 120,
+			"lazy": true,
+			"idleTimeout": 120,
+			"closeWhenIdle": true,
 			"description": "Visual QA for the portfolio's LOCAL build only: headless isolated Chrome (temp profile, no credentials) restricted by --allowedUrlPattern to http://localhost:* and http://127.0.0.1:* (`pnpm dev` \u2192 http://localhost:3000). Screenshots, a11y/DOM snapshots, computed styles, console, perf traces. Telemetry and CrUX off. Public/production pages go through the server browser fleet, not this server."
 		}
 	}
